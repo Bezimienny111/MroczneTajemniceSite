@@ -3,6 +3,22 @@ import styles from "./historia.module.css";
 
 const timelineData = [
   {
+    year: "2026",
+    events: [
+      {
+        date: "28.11.2026",
+        text: "Hotfix 2.5.2.1",
+        source: "https://sefaris.eu/mroczne-tajemnice-2-5/changelog/563",
+      },
+      {
+        date: "21.11.2026",
+        text: "Premiera Mrocznych Tajemnic 2.5.2 – Dolina Uriziela",
+        source: "https://sefaris.eu/mroczne-tajemnice-2-5/changelog/560",
+        highlight: true,
+      },
+    ],
+  },
+  {
     year: "2025",
     events: [
       {
@@ -59,14 +75,19 @@ const timelineData = [
     ],
   },
   {
-    year: "2010",
+    year: "2011",
     events: [
       {
-        date: "~2010",
+        date: "16.02.2011",
         text: "Premiera patcha 2.02 — ostatniego oficjalnego patcha od Poziomkaz",
-        dateUnknown: true,
+        source: "https://www.poziomkaz.pl/news/1335",
         highlight: true,
       },
+    ],
+  },
+  {
+    year: "2010",
+    events: [
       {
         date: "30.04.2010",
         text: "Oficjalna premiera Mrocznych Tajemnic 2.0 i premierowy patch 2.01",
@@ -104,9 +125,14 @@ const timelineData = [
         },
       },
       {
-        date: "05.08.2009",
+        date: "03.08.2009",
+        text: "Publikacja jednej z nowości modyfikacji",
+        source: "https://gothic.org.pl/news/mroczne-tajemnice-104-nadchodzp/",
+      },
+      {
+        date: "03.08.2009",
         text: "Prezentacja próbki dubbingu",
-        source: "https://tawerna-gothic.pl/",
+        source: "https://gothic.org.pl/news/mroczne-tajemnice-dubbing-tui-tui/",
       },
       {
         date: "15.05.2009",
@@ -141,14 +167,30 @@ const timelineData = [
     year: "2008",
     events: [
       {
+        date: "31.12.2008",
+        text: "Otwarcie nowej strony grupy Poziomkaz",
+        source: "https://poziomkaz.pl/news/18",
+      },
+      {
         date: "02.12.2008",
         text: "Kolejny nabór do testów dubbingu",
         source: "https://tawerna-gothic.pl/",
       },
       {
+        date: "02.04.2008",
+        text: "Rozstrzygnięcie naboru do testów dubbingu",
+        source:
+          "https://gothic.org.pl/news/mod-mroczne-tajemnice-beta-testerzy-dubbingu-wybrani/",
+      },
+      {
         date: "09.02.2008",
         text: "Ruszył nabór do beta testów dubbingu Mrocznych Tajemnic",
         source: "https://tawerna-gothic.pl/",
+      },
+      {
+        date: "21.01.2008",
+        text: "Wszystkie kwestie dubbingowe nagrane",
+        source: "https://gothic.org.pl/news/mroczne-tajemnice-dubinng-tui-tui/",
       },
     ],
   },
@@ -164,6 +206,11 @@ const timelineData = [
         date: "16.04.2007",
         text: "Patche 1.01 i 1.02",
         source: "https://tawerna-gothic.pl/",
+      },
+      {
+        date: "29.03.2007",
+        text: "Zapowiedź dubbingu do Mrocznych Tajemnic",
+        source: "https://gothic.org.pl/news/mroczne-tajemnice-dubbing/",
       },
       {
         date: "23.03.2007",

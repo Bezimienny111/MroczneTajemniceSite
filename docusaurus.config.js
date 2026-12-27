@@ -14,6 +14,14 @@ const config = {
   tagline: "Strona modyfikacji Mroczne Tajemnice i Mroczne Tajemnice 2.5",
   favicon: "img/images/MT_2.5_logo_WWW.png",
 
+  scripts: [
+    {
+      src: "//gc.zgo.at/count.js",
+      async: true,
+      "data-goatcounter": "https://bezimienny111.goatcounter.com/count",
+    },
+  ],
+
   // Future flags, see https://docusaurus.io/docs/api/docusaurus-config#future
   future: {
     v4: true, // Improve compatibility with the upcoming Docusaurus v4
@@ -46,10 +54,13 @@ const config = {
       "classic",
       /** @type {import('@docusaurus/preset-classic').Options} */
       ({
-        docs: {
-          sidebarPath: "./sidebars.js",
+        docs: false,
+        sitemap: {
+          ignorePatterns: ["/o-mt/straznicy-starej-kopalni"],
         },
         blog: {
+          blogTitle: "Blog MT",
+          blogDescription: "Artykuły i wywiady o tworzeniu Mrocznych Tajemnic.",
           showReadingTime: true,
           feedOptions: {
             type: ["rss", "atom"],
@@ -73,6 +84,9 @@ const config = {
       {
         id: "newsy",
         routeBasePath: "newsy",
+        blogTitle: "Newsy Gothic",
+        blogDescription:
+          "Aktualności i wywiady ze świata Gothica i jego modyfikacji.",
         path: "./newsy",
         showReadingTime: true,
         onInlineTags: "warn",
@@ -81,6 +95,8 @@ const config = {
         blogSidebarCount: 0,
       },
     ],
+    "./plugins/blog-global-data",
+    "docusaurus-plugin-image-zoom",
   ],
 
   themeConfig:
@@ -97,27 +113,123 @@ const config = {
         logo: {
           alt: "Mroczne Tajemnice",
           src: "img/images/MT_2.5_logo_WWW.png",
-          style: { height: "42px", width: "auto" },
+          width: 900,
+          height: 357,
         },
         items: [
           {
             to: "/newsy",
-            label: "Newsy Gothic",
+            html: 'Newsy<span class="nav-series"> Gothic</span>',
             position: "left",
           },
           {
             to: "/blog",
-            label: "Blog MT",
+            html: 'Blog<span class="nav-series"> MT</span>',
             position: "left",
           },
           {
+            type: "dropdown",
+            label: "O MT",
+            position: "left",
+            items: [
+              {
+                to: "/o-mt/opis",
+                label: "Opis",
+              },
+              {
+                to: "/o-mt/fabula",
+                label: "Fabuła",
+              },
+              {
+                to: "/o-mt/faq",
+                label: "FAQ i RAQ MT 2.5",
+              },
+              {
+                type: "html",
+                value:
+                  "<hr style='margin:4px auto;width:99%;border:none;border-top:1px solid #f0c060;'/>",
+              },
+              {
+                to: "/o-mt/pradawni",
+                label: "Pradawni",
+              },
+              {
+                to: "/o-mt/straznicy-kopalni",
+                label: "Obóz Strażników Kopalni",
+              },
+              {
+                to: "/o-mt/przemytnicy",
+                label: "Przemytnicy",
+              },
+              {
+                to: "/o-mt/fanatycy",
+                label: "Fanatycy",
+              },
+              {
+                to: "/o-mt/lowcy-orkow",
+                label: "Łowcy Orków",
+              },
+              {
+                to: "/o-mt/swiat-uriziela",
+                label: "Świat Uriziela",
+              },
+              {
+                to: "/o-mt/pozostale-postacie",
+                label: "Pozostałe postacie z MT",
+              },
+              {
+                type: "html",
+                value:
+                  "<hr style='margin:4px auto;width:99%;border:none;border-top:1px solid #f0c060;'/>",
+              },
+              {
+                to: "/o-mt/mechaniki",
+                label: "Mechaniki",
+              },
+              {
+                to: "/o-mt/lessons-learn",
+                label: "Lessons Learned z produkcji MT 2.5",
+              },
+            ],
+          },
+          {
             to: "/historia",
-            label: "Kalendarium MT",
+            html: 'Kalendarium<span class="nav-series"> MT</span>',
             position: "left",
           },
           {
             to: "/autorzy",
-            label: "Autorzy modyfikacji",
+            html: 'Autorzy<span class="nav-detail"> modyfikacji</span>',
+            position: "left",
+          },
+          {
+            type: "dropdown",
+            html: 'Pomoc<span class="nav-detail"> Techniczna</span>',
+            position: "left",
+            items: [
+              {
+                to: "/pomoc-techniczna",
+                label: "Pomoc Techniczna",
+              },
+              {
+                to: "/pluginy-union",
+                label: "Pluginy Union",
+              },
+            ],
+          },
+          {
+            to: "/wsparcie",
+            label: "Wsparcie",
+            position: "left",
+          },
+          {
+            to: "/pozostale-projekty",
+            label: "Pozostałe Projekty",
+            position: "left",
+          },
+          {
+            to: "/gothic-3",
+            label: "Gothic 3",
             position: "left",
           },
           {
@@ -138,8 +250,12 @@ const config = {
                 href: "https://www.sefaris.eu/union/plugins",
               },
               {
-                label: "DX11",
-                href: "https://github.com/SaiyansKing/GD3D11/releases",
+                label: "DX11 by fyryNy (rekomendowany)",
+                href: "https://github.com/fyryNy/GD3D11",
+              },
+              {
+                label: "DX11 by kirides",
+                href: "https://github.com/kirides/GD3D11/releases",
               },
               {
                 label: "Legacy Alt Renderer",
@@ -149,7 +265,7 @@ const config = {
           },
           {
             type: "dropdown",
-            label: "Przydatne linki",
+            label: "Solucje",
             position: "right",
             items: [
               {
@@ -196,6 +312,23 @@ const config = {
                 href: "https://discord.gg/puna",
                 className: "discord-link",
               },
+              {
+                html: '<img src="/img/images/runa.jpg" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:5px;"/>Runą i Mieczem',
+                href: "https://discord.gg/SDNutEff7w",
+                className: "discord-link",
+              },
+              {
+                html: '<img src="/img/images/GothicUp.png" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:5px;"/>Gothic Up',
+                href: "https://gothic.org.pl/",
+              },
+              {
+                html: '<img src="/img/images/alternative.png" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:5px;"/>Gothic Alternative',
+                href: "https://sanguine.pl/",
+              },
+              {
+                html: '<img src="/img/images/vxm8qr5.png" alt="" style="width:14px;height:14px;vertical-align:middle;margin-right:5px;"/>fyryNy.net',
+                href: "https://fyryny.net/?lang=pl",
+              },
             ],
           },
         ],
@@ -208,6 +341,17 @@ const config = {
       prism: {
         theme: prismThemes.github,
         darkTheme: prismThemes.dracula,
+      },
+      zoom: {
+        selector:
+          ".markdown img:not(.screenshot-gallery img):not(.screenshot-gallery-hd img)",
+        config: {
+          margin: 100,
+        },
+        background: {
+          light: "rgba(0, 0, 0, 0.8)",
+          dark: "rgba(0, 0, 0, 0.9)",
+        },
       },
     }),
 };

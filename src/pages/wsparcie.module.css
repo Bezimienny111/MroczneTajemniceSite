@@ -1,0 +1,304 @@
+.pageWrapper {
+  width: 100%;
+  min-height: calc(100vh - var(--ifm-navbar-height));
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 3rem 1rem;
+}
+
+.container {
+  max-width: 780px;
+  width: 100%;
+}
+
+.title {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #f0c060;
+  text-align: center;
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.04em;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+}
+
+.subtitle {
+  text-align: center;
+  color: #c8a87a;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+  opacity: 0.85;
+}
+
+.content {
+  background: rgba(20, 10, 5, 0.85);
+  border: 2px solid #7a4a1e;
+  border-radius: 12px;
+  padding: 2.5rem 2.5rem;
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.7);
+  color: #e8d5b0;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.section {
+  margin-bottom: 0.5rem;
+}
+
+.sectionTitle {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: #f0c060;
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon {
+  font-size: 1.3rem;
+}
+
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #7a4a1e, transparent);
+  margin: 1.5rem 0;
+}
+
+/* Tipply button area */
+.tipplyBox {
+  display: flex;
+  justify-content: center;
+  margin: 1.5rem 0;
+}
+
+.tipplyButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: linear-gradient(135deg, #7a4a1e 0%, #a06030 100%);
+  color: #fff;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 0.85rem 2.2rem;
+  border-radius: 10px;
+  text-decoration: none;
+  border: 2px solid #c8a87a;
+  box-shadow: 0 4px 20px rgba(122, 74, 30, 0.5);
+  transition:
+    transform 0.2s,
+    box-shadow 0.2s,
+    background 0.2s;
+  letter-spacing: 0.02em;
+}
+
+.tipplyButton:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 28px rgba(122, 74, 30, 0.7);
+  background: linear-gradient(135deg, #906030 0%, #b87840 100%);
+  color: #fff;
+  text-decoration: none;
+}
+
+.tipplyLink {
+  color: #f0c060;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tipplyLink:hover {
+  color: #ffd580;
+}
+
+/* Note / info box */
+.noteBox {
+  background: rgba(122, 74, 30, 0.12);
+  border: 1px solid rgba(122, 74, 30, 0.4);
+  border-radius: 8px;
+  padding: 0.75rem 1.2rem;
+  margin-top: 1rem;
+  font-size: 0.88rem;
+  color: #c8a87a;
+  line-height: 1.6;
+}
+
+.noteBox strong {
+  color: #f0c060;
+}
+
+/* Purpose list */
+.purposeList {
+  margin: 0.8rem 0;
+  padding-left: 1.4rem;
+}
+
+.purposeList li {
+  margin-bottom: 0.4rem;
+  color: #e8d5b0;
+}
+
+.purposeList li::marker {
+  color: #c8a87a;
+}
+
+/* Supporters grid */
+.supportersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 0.75rem;
+  margin-top: 1.2rem;
+}
+
+.supporterCard {
+  background: rgba(122, 74, 30, 0.15);
+  border: 1px solid rgba(200, 168, 122, 0.3);
+  border-radius: 8px;
+  padding: 0.7rem 1rem;
+  text-align: center;
+  transition:
+    border-color 0.2s,
+    background 0.2s;
+}
+
+.supporterCard:hover {
+  border-color: #c8a87a;
+  background: rgba(122, 74, 30, 0.25);
+}
+
+.supporterName {
+  color: #f0c060;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* Empty state */
+.emptyState {
+  text-align: center;
+  margin-top: 1.2rem;
+  padding: 1.5rem;
+  background: rgba(122, 74, 30, 0.08);
+  border: 1px dashed rgba(200, 168, 122, 0.3);
+  border-radius: 10px;
+}
+
+.emptyState p {
+  color: #a08060;
+  font-size: 0.95rem;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Mobile responsive */
+@media (max-width: 640px) {
+  .content {
+    padding: 1.5rem 1.2rem;
+  }
+
+  .title {
+    font-size: 1.7rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.15rem;
+  }
+
+  .tipplyButton {
+    font-size: 1rem;
+    padding: 0.75rem 1.6rem;
+  }
+
+  .supportersGrid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  }
+}
+
+/* ── TOC sidebar layout ── */
+.contentWithSidebar {
+  display: flex;
+  gap: 2rem;
+  align-items: flex-start;
+}
+
+.toc {
+  position: sticky;
+  top: calc(var(--ifm-navbar-height) + 1.5rem);
+  flex-shrink: 0;
+  width: 210px;
+  max-height: calc(100vh - var(--ifm-navbar-height) - 3rem);
+  overflow-y: auto;
+  background: rgba(30, 15, 8, 0.85);
+  border: 1px solid #5a3a18;
+  border-radius: 10px;
+  padding: 1rem 1.2rem;
+  align-self: flex-start;
+  scrollbar-width: thin;
+  scrollbar-color: #5a3a18 transparent;
+}
+
+@media (max-width: 996px) {
+  .contentWithSidebar {
+    flex-direction: column;
+  }
+  .toc {
+    position: static;
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto 1.5rem;
+  }
+}
+
+.tocTitle {
+  color: #f0c060;
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.7rem;
+  margin-top: 0;
+  letter-spacing: 0.03em;
+}
+
+.tocList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.tocList li {
+  margin-bottom: 0.4rem;
+}
+
+.tocList a {
+  color: #c8a87a;
+  text-decoration: none;
+  font-size: 0.88rem;
+  transition: color 0.2s;
+}
+
+.tocList a:hover {
+  color: #f0c060;
+  text-decoration: underline;
+}
+
+.tocActive {
+  color: #f0c060 !important;
+  font-weight: 700;
+}
+
+.tocIndent {
+  padding-left: 1rem;
+}
+
+/* Anchor scroll offset — compensate for sticky navbar */
+.content [id] {
+  scroll-margin-top: calc(var(--ifm-navbar-height) + 1.2rem);
+}
+
+/* Inline code inside content — override Docusaurus default white background */
+.content code {
+  background: rgba(122, 74, 30, 0.25);
+  border: 1px solid rgba(200, 168, 122, 0.3);
+  border-radius: 4px;
+  padding: 0.1em 0.45em;
+  font-size: 0.88em;
+  color: #f0c060;
+}

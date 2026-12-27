@@ -1,0 +1,309 @@
+/* ═══════════════ Lightbox overlay ═══════════════ */
+
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(0, 0, 0, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: lightbox-fade-in 0.2s ease;
+  cursor: zoom-out;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+@keyframes lightbox-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ═══════════════ Close button ═══════════════ */
+
+.lightbox-close {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  z-index: 10002;
+  background: none;
+  border: none;
+  color: #e8d5b0;
+  font-size: 2rem;
+  cursor: pointer;
+  line-height: 1;
+  padding: 4px 10px;
+  border-radius: 6px;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+
+.lightbox-close:hover {
+  background: rgba(200, 168, 122, 0.2);
+  color: #fff;
+}
+
+/* ═══════════════ Counter ═══════════════ */
+
+.lightbox-counter {
+  position: absolute;
+  top: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10001;
+  color: #c8a87a;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  pointer-events: none;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.8);
+}
+
+/* ═══════════════ Navigation arrows ═══════════════ */
+
+.lightbox-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10001;
+  background: rgba(42, 26, 14, 0.6);
+  border: 1px solid rgba(200, 168, 122, 0.35);
+  color: #e8d5b0;
+  font-size: 2.6rem;
+  line-height: 1;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s,
+    transform 0.15s;
+}
+
+.lightbox-arrow:hover {
+  background: rgba(200, 168, 122, 0.25);
+  border-color: #c8a87a;
+  color: #fff;
+}
+
+.lightbox-arrow:active {
+  transform: translateY(-50%) scale(0.93);
+}
+
+.lightbox-arrow-left {
+  left: 16px;
+}
+
+.lightbox-arrow-right {
+  right: 16px;
+}
+
+/* ═══════════════ Image wrapper & animations ═══════════════ */
+
+.lightbox-image-wrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 88vw;
+  max-height: 88vh;
+  cursor: default;
+}
+
+.lightbox-image {
+  max-width: 85vw;
+  max-height: 85vh;
+  object-fit: contain;
+  border-radius: 6px;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.7);
+  pointer-events: none;
+}
+
+/* Slide animations */
+
+.lightbox-slide-in {
+  animation: lightbox-slide-in-anim 0.25s ease;
+}
+
+.lightbox-slide-out-left {
+  animation: lightbox-slide-out-left-anim 0.25s ease;
+}
+
+.lightbox-slide-out-right {
+  animation: lightbox-slide-out-right-anim 0.25s ease;
+}
+
+@keyframes lightbox-slide-in-anim {
+  from {
+    opacity: 0.3;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lightbox-slide-out-left-anim {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(-60px);
+  }
+}
+
+@keyframes lightbox-slide-out-right-anim {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(60px);
+  }
+}
+
+/* ═══════════════ Progressive (HD) loading ═══════════════ */
+
+.lightbox-progressive-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-image-thumb {
+  filter: blur(4px);
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.lightbox-image-loading {
+  opacity: 0;
+}
+
+.lightbox-image-loaded {
+  animation: lightbox-hd-fade-in 0.35s ease forwards;
+}
+
+@keyframes lightbox-hd-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Spinner */
+
+.lightbox-loading-spinner {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+}
+
+.lightbox-spinner {
+  width: 28px;
+  height: 28px;
+  border: 3px solid rgba(200, 168, 122, 0.25);
+  border-top-color: #c8a87a;
+  border-radius: 50%;
+  animation: lightbox-spin 0.7s linear infinite;
+}
+
+@keyframes lightbox-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ═══════════════ Full-res link (HD galleries) ═══════════════ */
+
+.lightbox-fullres-link {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  z-index: 10002;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  background: rgba(42, 26, 14, 0.7);
+  border: 1px solid rgba(200, 168, 122, 0.4);
+  border-radius: 6px;
+  color: #e8d5b0;
+  font-size: 0.85rem;
+  font-weight: 500;
+  text-decoration: none;
+  transition:
+    background 0.15s,
+    border-color 0.15s,
+    color 0.15s;
+}
+
+.lightbox-fullres-link:hover {
+  background: rgba(200, 168, 122, 0.25);
+  border-color: #c8a87a;
+  color: #fff;
+  text-decoration: none;
+}
+
+.lightbox-fullres-link svg {
+  flex-shrink: 0;
+}
+
+/* ═══════════════ Mobile responsive ═══════════════ */
+
+@media (max-width: 768px) {
+  .lightbox-arrow {
+    font-size: 2rem;
+    padding: 6px 10px;
+  }
+
+  .lightbox-arrow-left {
+    left: 6px;
+  }
+
+  .lightbox-arrow-right {
+    right: 6px;
+  }
+
+  .lightbox-image {
+    max-width: 95vw;
+    max-height: 80vh;
+  }
+
+  .lightbox-close {
+    top: 10px;
+    right: 10px;
+    font-size: 1.6rem;
+  }
+
+  .lightbox-counter {
+    top: 14px;
+    font-size: 0.85rem;
+  }
+
+  .lightbox-fullres-link {
+    top: auto;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.78rem;
+    padding: 5px 12px;
+  }
+}

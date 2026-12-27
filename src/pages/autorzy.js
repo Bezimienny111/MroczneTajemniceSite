@@ -48,6 +48,16 @@ const beziTeam = [
         name: "Paweu",
         role: "Członek zespołu projektowego, tester, autor solucji",
       },
+      {
+        name: "Nirray",
+        role: "Animacje, skrypty, wsparcie merytoryczne, grafiki i modele 3D",
+        website: { url: "https://sanguine.pl/", label: "sanguine.pl" },
+      },
+      { name: "Domincn", role: "Członek zespołu projektowego, tester" },
+      {
+        name: "Boris",
+        role: "Korekta dialogów, opracowanie części wątków fabularnych",
+      },
     ],
   },
   {
@@ -57,22 +67,22 @@ const beziTeam = [
         name: "GnomoslaQ",
         role: "Biblioteka rozszerzająca możliwości silnika gry",
       },
+      {
+        name: "fyryNy",
+        role: "Biblioteka rozszerzająca możliwości silnika gry, autor G1BetterInventory i G1Fixes, grafika menu statystyk, wsparcie merytoryczne",
+      },
     ],
   },
   {
     category: "3D i Grafika",
     members: [
-      { name: "Wogor", role: "Modele 3D i tekstury" },
+      { name: "Wogor", role: "Modele 3D, tekstury i światy 3D" },
       { name: "31.", role: "Grafika menu, ekranów ładowania i logo" },
     ],
   },
   {
     category: "Pomysłodawcy i korekty",
     members: [
-      {
-        name: "Boris",
-        role: "Pomysły fabularne: wątek myśliwych, korekta wielu dialogów",
-      },
       { name: "Wagon", role: "Pomysły fabularne: wątek Kosiarza" },
       { name: "Iza", role: "Testerka, pomysły fabularne, balans" },
       { name: "MasqueradeBreaker", role: "Wsparcie w korekcie tekstów" },
@@ -81,7 +91,6 @@ const beziTeam = [
   {
     category: "Wsparcie merytoryczne",
     members: [
-      { name: "fyryNy", role: "Grafika menu statystyk, wsparcie merytoryczne" },
       { name: "Buzka", role: "Wsparcie merytoryczne" },
       { name: "Sebastian.", role: "Wsparcie merytoryczne, menu craftingu" },
       { name: "Splash", role: "Wsparcie merytoryczne" },
@@ -89,28 +98,110 @@ const beziTeam = [
     ],
   },
   {
-    category: "Testerzy",
-    members: [
-      { name: "MALT", role: "Tester" },
-      { name: "Baniu34", role: "Tester" },
-      { name: "KamiloS", role: "Tester" },
-      { name: "@PunaLive", role: "Tester" },
-      { name: "Hexen", role: "Tester" },
-      { name: "nimteo", role: "Tester" },
-      { name: "Ahain", role: "Tester" },
-      { name: "Qłaczek", role: "Tester" },
-      { name: "Letor", role: "Tester" },
-      { name: "Vezok", role: "Tester" },
-    ],
-  },
-  {
     category: "Pozostałe",
-    members: [
-      { name: "Mathev", role: "Zasoby mod Runą i Mieczem, dubbing" },
-      { name: "Chrząszcz Trzcinowy", role: "Dubbing" },
-    ],
+    members: [{ name: "Mathev", role: "Zasoby moda Runą i Mieczem" }],
   },
 ];
+
+const beziTesters = [
+  "MALT",
+  "Baniu34",
+  "KamiloS",
+  "Punek i Unan (@PunaLive)",
+  "Hexen",
+  "Nimteo",
+  "Ahain",
+  "Qłaczek",
+  "Vezok",
+  "Letor",
+  "Robertboanerges",
+  "Air1Fire",
+  "Bartuuuuuus",
+  "Fenix",
+  "Kucista",
+  "Dorlay",
+  "InfinityPotato",
+  "Bezi404",
+  "Istis",
+  "Tulio",
+  "Krzysiek3",
+  "Micciu",
+];
+
+const musicAndPlugin = [
+  {
+    name: "Kacper Dobies",
+    role: "Muzyka do nowego świata Uriziela",
+    website: { url: "https://youtu.be/Ym5cCadEYt0", label: "Posłuchaj na YouTube" },
+  },
+  {
+    name: "SilverOreTeam",
+    role: "Stworzenie pluginu zBassMusic",
+    website: { url: "https://silveroreteam.pl/pl", label: "silveroreteam.pl" },
+  },
+];
+
+const beziVoiceCast = [
+  { name: "Boris", role: "Bezimienny i Ugh-Zan (ork)" },
+  { name: "Krzysztof Czekajło", role: "Komar", youtubeHandle: "Enziak__YouTube" },
+  { name: "Dawid Szkafarak", role: "Wąż", youtubeHandle: "EL_JAAAH" },
+  { name: "Wogor", role: "Wogor" },
+  { name: "Vezok", role: "Vezok" },
+  { name: "Letor", role: "Letor", youtubeHandle: "LETORMusic" },
+  { name: "Punek i Unan", role: "Punek i Unan", youtubeHandle: "PunaLive" },
+  { name: "Jakes", role: "Alan", youtubeHandle: "Jakes_" },
+  { name: "Johnny „Nexos” Oraczewski", role: "Miguel", twitchHandle: "nexos" },
+  { name: "Karczmarz", role: "Rączka i Gestath", youtubeHandle: "Karczmarz" },
+  { name: "Wagon", role: "Kosiarz", youtubeHandle: "Wagon" },
+  {
+    name: "Bezimienny111",
+    role: "Rhobertus, Kryształowy Golem, Paweu, Delph i Lou",
+    youtubeHandle: "Bezimienny111",
+  },
+  { name: "Domincn", role: "Dominic" },
+  { name: "Mathev", role: "Mathev" },
+  {
+    name: "Chrząszcz Trzcinowy",
+    role: "Chrząszczu",
+    youtubeHandle: "chrzaszcztrzcinowy5035",
+  },
+  { name: "Dreamerion", role: "Snow i Servin" },
+  { name: "Bartuuuuuus", role: "Scatty", twitchHandle: "bartuuuuuus" },
+  { name: "BaconStrips", role: "Baal Netbek", twitchHandle: "mr_bacon_strips" },
+];
+
+function CreditRows({ members }) {
+  return members.map(({ name, role, website, youtubeHandle, twitchHandle }) => (
+    <div key={name} className={styles.gridRow}>
+      <div>
+        {name}
+        {website && (
+          <a className={styles.creditLink} href={website.url}>
+            {website.label}
+          </a>
+        )}
+        {youtubeHandle && (
+          <a
+            className={styles.creditLink}
+            href={`https://www.youtube.com/@${youtubeHandle}`}
+            aria-label={`@${youtubeHandle} na YouTube`}
+          >
+            @{youtubeHandle}
+          </a>
+        )}
+        {twitchHandle && (
+          <a
+            className={styles.creditLink}
+            href={`https://www.twitch.tv/${twitchHandle}`}
+          >
+            {twitchHandle} na Twitchu
+          </a>
+        )}
+      </div>
+      <span>{role}</span>
+    </div>
+  ));
+}
 
 function TeamTable({ title, subtitle, members, extraSections, videoSrc }) {
   return (
@@ -121,12 +212,7 @@ function TeamTable({ title, subtitle, members, extraSections, videoSrc }) {
         <span>Imię / Nick</span>
         <span>Rola</span>
       </div>
-      {members.map((m, i) => (
-        <div key={i} className={styles.gridRow}>
-          <span>{m.name}</span>
-          <span>{m.role}</span>
-        </div>
-      ))}
+      <CreditRows members={members} />
       {extraSections &&
         extraSections.map((section, i) => (
           <div key={i} className={styles.extraSection}>
@@ -157,17 +243,32 @@ function CategorizedTeam({ title, subtitle, categories }) {
         <span>Imię / Nick</span>
         <span>Rola</span>
       </div>
-      {categories.map((cat, ci) => (
-        <div key={ci} className={styles.categoryBlock}>
-          <div className={styles.categoryLabel}>{cat.category}</div>
-          {cat.members.map((m, i) => (
-            <div key={i} className={styles.gridRow}>
-              <span>{m.name}</span>
-              <span>{m.role}</span>
-            </div>
-          ))}
-        </div>
+      {categories.map(({ category, members }) => (
+        <section key={category} className={styles.categoryBlock}>
+          <h3 className={styles.categoryLabel}>{category}</h3>
+          <CreditRows members={members} />
+        </section>
       ))}
+      <section className={styles.categoryBlock}>
+        <h3 className={styles.categoryLabel}>Testerzy</h3>
+        <ul className={styles.testerList}>
+          {beziTesters.map((name) => (
+            <li key={name}>{name}</li>
+          ))}
+        </ul>
+      </section>
+      <section className={styles.categoryBlock}>
+        <h3 className={styles.categoryLabel}>Muzyka i plugin</h3>
+        <CreditRows members={musicAndPlugin} />
+      </section>
+      <section className={styles.categoryBlock}>
+        <h3 className={styles.categoryLabel}>Dubbing</h3>
+        <div className={styles.gridHeader}>
+          <span>Nick</span>
+          <span>Postacie</span>
+        </div>
+        <CreditRows members={beziVoiceCast} />
+      </section>
     </div>
   );
 }
@@ -183,7 +284,19 @@ export default function Autorzy() {
           <h1 className={styles.title}>Autorzy modyfikacji</h1>
           <div className={styles.tablesRow}>
             <TeamTable
-              title="The PoziomkaZ"
+              title={
+                <>
+                  The PoziomkaZ
+                  <span
+                    className={styles.secretZ}
+                    onClick={() =>
+                      (window.location.href = "/o-mt/SekretnaKomnata_1")
+                    }
+                    role="link"
+                    tabIndex={-1}
+                  />
+                </>
+              }
               subtitle="Autorzy oryginalnych Mrocznych Tajemnic"
               members={poziomkazTeam}
               extraSections={[

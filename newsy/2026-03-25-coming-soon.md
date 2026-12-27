@@ -1,7 +1,9 @@
 ---
 slug: coming-soon
 title: Wkrótce...
-tags: []
+authors: [Bezimienny111]
+tags: [temp]
+draft: true
 ---
 
 Dział newsów w budowie. Zapraszamy wkrótce!

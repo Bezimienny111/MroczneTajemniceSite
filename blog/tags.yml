@@ -1,19 +1,27 @@
-facebook:
-  label: Facebook
-  permalink: /facebook
-  description: Facebook tag description
+mroczne-tajemnice:
+  label: Mroczne Tajemnice
+  permalink: /mroczne-tajemnice
 
-hello:
-  label: Hello
-  permalink: /hello
-  description: Hello tag description
+wywiad:
+  label: Wywiad
+  permalink: /wywiad
 
-docusaurus:
-  label: Docusaurus
-  permalink: /docusaurus
-  description: Docusaurus tag description
+pluginy:
+  label: Pluginy
+  permalink: /pluginy
 
-hola:
-  label: Hola
-  permalink: /hola
-  description: Hola tag description
+gothic:
+  label: Gothic
+  permalink: /gothic
+
+modyfikacje:
+  label: Modyfikacje
+  permalink: /modyfikacje
+
+gothic1:
+  label: Gothic 1
+  permalink: /gothic1
+
+sefaris:
+  label: Sefaris
+  permalink: /sefaris
