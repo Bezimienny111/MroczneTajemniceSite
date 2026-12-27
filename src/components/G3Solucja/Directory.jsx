@@ -252,6 +252,21 @@ function Lessons({list,match,g,owner}){
  </div>)}</div>
 }
 
+function Goods({list,g}){
+ const recipes=new Map(g.recipes.map(r=>[r.id,r]))
+ const seen=new Map()
+ return <ul className="goods">{list.map(({id,name},index)=>{
+  const recipe=recipes.get(id)
+  const number=(seen.get(name)||0)+1
+  seen.set(name,number)
+  const duplicate=number>1||list[index+1]?.name===name
+  const text=recipe&&!name.startsWith('Przepis · ')?'Przepis · '+name:name
+  return <li key={id}><a href={href(recipe?'przepisy':'przedmioty',id)}>
+   {text}{duplicate&&<small> · {recipe?.variant||'Wariant '+number}</small>}
+  </a></li>
+ })}</ul>
+}
+
 function Service({row,g,trade,match}){
  const tips=new Set()
  for(const i of row.access){
@@ -280,9 +295,9 @@ function Service({row,g,trade,match}){
    {trade&&<p>Oferta może zależeć od losowania i postępów w grze.</p>}
    {!trade&&<><p className="hint">Ceny dotyczą pojedynczych lekcji. Cenę ogólną odczytano ze wspólnego menu nauki. Kwota u tej postaci może się różnić. Brak podanej kwoty nie oznacza bezpłatnej nauki.</p>
     <Lessons list={row.lessons} match={match} g={g} owner={row.id}/></>}
-   {trade&&!!row.items.length&&<ul className="goods">{row.items.map(k=><li key={k}>{k}</li>)}</ul>}
-   {!!row.extra?.length&&<details><summary>Dodatkowe towary wymienione tylko w szablonie postaci</summary>
-    <ul className="goods">{row.extra.map(k=><li key={k}>{k}</li>)}</ul></details>}
+   {trade&&!!row.items.length&&<Goods list={row.items} g={g}/>}
+   {!!row.extra?.length&&<details className="extraGoods"><summary>Dodatkowe towary wymienione tylko w szablonie postaci</summary>
+    <Goods list={row.extra} g={g}/></details>}
    {!row.items.length&&!row.extra?.length&&<p>Nie potwierdzono szczegółów oferty w tym zestawie.</p>}
   </section>
  </>
@@ -426,7 +441,8 @@ export default function Directory({tab,selected,g}){
  if(isWeapon&&weapon.sort)shown.sort(weaponOrder(weapon))
  if(isArmor&&weapon.sort)shown.sort(armorOrder(weapon))
  const absent=selected&&!rows.some(r=>r.id===selected)
- const current=shown.find(r=>r.id===selected)||shown[0]
+ const offerOnly=items&&absent&&!query&&!filter&&(g.sellers(selected).length||g.sellers(selected,'extra').length)&&g.label(selected)
+ const current=offerOnly?null:shown.find(r=>r.id===selected)||shown[0]
  const title=sections[tab]
  const caption=atlas?'Szukaj w dziale „'+title+'”':recipes?'Przepis, produkt, składnik lub mod':items?'Nazwa, umiejętność lub mod':teachers?'Nauczyciel, umiejętność lub mod':'Handlarz, miejscowość lub towar'
  function reset(){setQuery('');setFilter('');setScope('');setDiscipline('');setSkill('');setModsOnly(false);setActiveOnly(false);setWeapon({});more(60)}
@@ -488,7 +504,12 @@ export default function Directory({tab,selected,g}){
   </aside>
   <div className="contentArea">
    <a className="back secondary" href={'#'+tab}>← {title}</a>
-   {absent&&!query&&!filter?<div className="empty"><h2>Brak wpisu w wybranym zestawie</h2><a href={'#'+tab}>Wróć do listy</a></div>:current?<article key={current.id} className="walk">
+   {offerOnly?<article key={selected} className="walk">
+    <div className="crumb">Przedmioty · Oferta handlarza</div>
+    <h1>{offerOnly}</h1>
+    <p className="hint">W tym zestawie znamy ofertę handlarza, ale brakuje statystyk tej wersji przedmiotu.</p>
+    <h2>Gdzie zdobyć</h2><Sources g={g} id={selected}/>
+   </article>:absent&&!query&&!filter?<div className="empty"><h2>Brak wpisu w wybranym zestawie</h2><a href={'#'+tab}>Wróć do listy</a></div>:current?<article key={current.id} className="walk">
     {atlas?<AtlasCard row={current} g={g} tab={tab}
      location={<><Nearby g={g} id={current.id} place={current.category}/><Coordinates points={g.points(current.id)}/>
       <ScriptHints g={g} id={current.id} rows={g.conditional.get(current.id)}/>

@@ -376,9 +376,9 @@ export function handbook(g){
   if(p&&coords.length===1&&place&&[lower(name),'npc_'+lower(name)].includes(id))
    candidates.push({id,name,place,point:coords[0]})
   if(!p&&g.world.places.has(id)&&!coords.length&&!conditional.has(id))continue
-  function add(list,values,access,enabled){
-   const items=unique(values).sort((a,b)=>a.localeCompare(b,'pl'))
-   list.push({id,name,place,items,access,enabled,search:norm([name,place,...items,...access.map(g.cue)].join(' '))})
+  function add(list,items,access,enabled){
+   const labels=items.map(k=>k.name||k)
+   list.push({id,name,place,items,access,enabled,search:norm([name,place,...labels,...access.map(g.cue)].join(' '))})
   }
   if(p?.trade||npc.trade.length){
    const resolveGoods=sets=>unique((sets||[]).flatMap(k=>stock.get(lower(k))||[]).map(k=>ids.get(k)))
@@ -386,10 +386,11 @@ export function handbook(g){
    npc.goods=new Set(goods.map(lower))
    const extra=resolveGoods(stores.get(id)?.sets).filter(k=>!npc.goods.has(lower(k)))
    npc.extra=new Set(extra.map(lower))
-   add(traders,goods.map(k=>itemLabel(g,k)),npc.trade,p?.trade)
+   const namedGoods=keys=>Array.from(keys,id=>({id,name:itemLabel(g,id)})).filter(r=>r.name).sort(sortByName)
+   add(traders,namedGoods(npc.goods),npc.trade,p?.trade)
    const trader=traders.at(-1)
-   trader.extra=unique(extra.map(k=>itemLabel(g,k))).sort()
-   trader.search+=' '+norm(trader.extra.join(' '))
+   trader.extra=namedGoods(npc.extra)
+   trader.search+=' '+norm(trader.extra.map(r=>r.name).join(' '))
   }
   if(p?.teach||npc.teach.length||npc.lessons.length){
    const values=unique([...(p?.stats||[]),...(p?.skills||[]).map(k=>ids.get(k)),...npc.lessons])
@@ -400,7 +401,7 @@ export function handbook(g){
     if(!lessons.has(id))lessons.set(id,{id,name,category:discipline(id),source:origins.get(id)?.title})
     return lessons.get(id)
    })).sort(sortByName)
-   add(teachers,taught.map(s=>s.name),npc.teach,p?.teach)
+   add(teachers,unique(taught.map(s=>s.name)),npc.teach,p?.teach)
    const teacher=teachers.at(-1)
    teacher.lessons=taught
    teacher.shrine=!!shrines[id]

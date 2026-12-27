@@ -144,8 +144,17 @@
 .chronicles .directory .walk .objective,.chronicles .walk .sources{line-height:1.55}
 .chronicles .sources .morePeople{margin:4px 0}
 .chronicles .landmark{display:inline-block;margin-right:12px}
-.chronicles .goods{columns:230px 3;column-gap:32px;padding-left:20px}
-.chronicles .goods li{break-inside:avoid;padding:3px 0}
+.chronicles .walk .goods{columns:245px 3;column-gap:24px;list-style:none;padding:0;margin:10px 0 16px}
+.chronicles .walk .extraGoods .goods{padding:10px 16px 14px;margin:0}
+.chronicles .goods li{break-inside:avoid;margin:0;padding:0}
+.chronicles .goods a{display:block;position:relative;padding:5px 5px 5px 16px;line-height:1.4;overflow-wrap:anywhere;border-radius:4px}
+.chronicles .goods a::before{content:"";position:absolute;left:2px;top:.9em;width:5px;height:5px;transform:rotate(45deg);background:#c38745}
+.chronicles .goods a:hover,.chronicles .goods a:focus-visible{background:#462a12;color:#ffdc8d;text-decoration:underline}
+.chronicles .goods a small{color:var(--muted)}
+@media(max-width:815px){
+ .chronicles .goods a{padding-block:9px}
+ .chronicles .goods a::before{top:1.15em}
+}
 .chronicles .directory .scrollList button small{display:block;overflow-wrap:anywhere}
 .chronicles #audit{background:var(--paper);margin:0 0 18px;padding:17px 24px;max-height:300px;overflow:auto}
 :where(.chronicles) .workspace,:where(.chronicles) .guideBody{display:grid;align-items:start;gap:20px;grid-template-columns:clamp(280px,23vw,355px) minmax(0,1fr)}
