@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkbezimienny_111_github_io=globalThis.webpackChunkbezimienny_111_github_io||[]).push([[7390],{4351(i){i.exports=JSON.parse('{"metadata":{"permalink":"/newsy","page":1,"postsPerPage":10,"totalPages":1,"totalCount":9,"blogDescription":"Aktualno\u015bci i wywiady ze \u015bwiata Gothica i jego modyfikacji.","blogTitle":"Newsy Gothic"}}')}}]);
