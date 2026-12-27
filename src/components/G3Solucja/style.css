@@ -1,0 +1,496 @@
+.chronicles{
+ color-scheme:dark;
+ --ink:#e8d5b0;
+ --muted:#c8a87a;
+ --gold:#f0c060;
+ --line:#604022;
+ --border:#7a4a1e;
+ --surface:#2a1a0e;
+ --paper:rgba(20,10,5,.94);
+ --serif:Georgia,'Times New Roman',serif;
+ --ifm-link-color:var(--gold);
+ --ifm-font-color-base:var(--ink);
+ --ifm-color-primary:var(--gold);
+ background:linear-gradient(#1a0f08a8,#1a0f08df);
+ font:15px/1.53 'Segoe UI',Arial,sans-serif;color:var(--ink);min-height:100vh}
+.chronicles *{box-sizing:border-box}
+.chronicles h1,.chronicles h2,.chronicles h3{font-family:var(--serif);font-weight:500;line-height:1.16;color:var(--gold);margin:0}
+.chronicles p{margin:8px 0 13px}
+.chronicles button,.chronicles input,.chronicles select{font:inherit;color:inherit;cursor:pointer}
+.chronicles button{background:none;border:0;padding:0}
+.chronicles a{color:var(--gold)}
+.chronicles input::placeholder{color:#b4a088}
+.chronicles .libControls>label{display:grid;gap:4px;min-width:0;color:var(--ink);font-size:13px;font-weight:600}
+.chronicles .libControls input{width:100%;font-weight:400}
+.chronicles .libControls{grid-template-columns:minmax(0,1fr)}
+.chronicles .filters{display:grid;grid-template-columns:minmax(0,1fr);gap:10px}
+.chronicles .toggleFilters{display:none}
+.chronicles .scrollList .variant,.chronicles .walk .variant{display:block;color:var(--gold);margin-top:5px}
+.chronicles :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.chronicles .scrollList button:focus-visible{outline-offset:-3px}
+.chronicles .risk .effects{color:#ffbd91}
+.chronicles small,.chronicles aside p{font-size:13px;color:var(--muted)}
+.chronicles small{display:block}
+.chronicles button:hover,.chronicles a:hover{color:#ffda8f}
+.chronicles :focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+.chronicles .wrap{width:min(1550px,94%);margin:auto}
+.chronicles .mast{
+ background-color:#29180d;
+ background-image:linear-gradient(to right,#29180d 24%,#29180dd9 max(35%,410px),transparent max(47%,510px)),var(--ridge);
+ background-repeat:no-repeat;
+ background-position:center bottom;
+ background-size:100% 100%,auto 100%;
+ border-bottom:3px solid var(--border);
+ color:#ffd584
+}
+:where(.chronicles) .mast .wrap,:where(.chronicles) .panelTop,:where(.chronicles) .panelBottom,:where(.chronicles) .libTitle,:where(.chronicles) .ribbon,:where(.chronicles) .presetRow,:where(.chronicles) .modRow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+:where(.chronicles) .mast .wrap{min-height:114px}
+:where(.chronicles) .brand{display:flex;align-items:center;gap:13px;text-shadow:0 2px 6px #100703}
+:where(.chronicles) .brand img{width:53px}
+:where(.chronicles) .brand b{font:clamp(26px,2.4vw,36px) var(--serif);letter-spacing:-.7px}
+:where(.chronicles) .brand span,:where(.chronicles) .crumb,:where(.chronicles) .facts h3,:where(.chronicles) .required>small,:where(.chronicles) .reward small,:where(.chronicles) .libControls>small{font:600 11px/1.4 'Segoe UI',sans-serif;letter-spacing:1.6px;text-transform:uppercase}
+:where(.chronicles) .brand span{display:block;color:var(--ink);margin-top:3px;font-size:14px;letter-spacing:1px;text-transform:none}
+.chronicles .choose{padding:10px 20px;text-align:left;background:#211308ed;border:1px solid #a97639;color:#ffe6b4;border-radius:6px;min-width:204px}
+:where(.chronicles) .choose span{display:block;font-size:12px;color:var(--muted)}
+:where(.chronicles) .choose b{float:right;color:var(--gold)}
+.chronicles .choose:hover,.chronicles .primary:hover{color:white;background:#69401d}
+.chronicles .releaseLine{display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;margin-top:3px}
+.chronicles .releaseLine span{margin:0}
+.chronicles .releaseLine a{font-size:13px;font-weight:600;white-space:nowrap;padding:3px 10px;border:1px solid #98632c;background:#3e2513;border-radius:5px;text-decoration:none}
+.chronicles .releaseLine a:hover{background:#613719;border-color:var(--gold)}
+.chronicles .releaseLine i{font-style:normal}
+.chronicles .ribbon{display:grid;grid-template-columns:100%;gap:7px;padding:12px 0;font-size:14px;color:var(--ink);text-shadow:0 1px 3px #100703}
+.chronicles .setSummary{display:flex;align-items:center;gap:16px;background:#1f1109ed;border:1px solid var(--line);border-radius:7px;padding:8px 16px}
+.chronicles .setSummary span+span{border-left:1px solid var(--border);padding-left:16px}
+:where(.chronicles) .ribbon b{color:var(--gold)}
+:where(.chronicles) .setSummary button{margin-left:auto;color:var(--gold)}
+.chronicles #audit:not([open]){display:none}
+.chronicles .guideNav{display:flex;gap:5px}
+.chronicles .guideNav a{display:flex;align-items:center;justify-content:center;gap:6px;flex:1 0 auto;color:var(--ink);font-weight:600;text-decoration:none;padding:9px 4px;border:1px solid #704820;background:linear-gradient(#392313,#26150b);border-radius:6px;box-shadow:inset 0 1px #ffda8f10}
+.chronicles .guideNav a[href="#mapa"]{color:#ffd47c;border-color:#a36a2d}
+.chronicles .guideNav a:hover,.chronicles .guideNav [aria-current]{background:linear-gradient(#70421c,#482911);color:#ffdc8d;border-color:#cf913e}
+.chronicles .guideNav [aria-current]{position:relative;box-shadow:inset 0 -3px var(--gold)}
+@media(min-width:1260px){
+ .chronicles .guideNav [aria-current]::after{content:"";position:absolute;top:calc(100% - 1px);left:50%;transform:translateX(-50%);border:9px solid transparent;border-top:9px solid var(--gold);border-bottom:0}
+}
+.chronicles .filterSlot:empty{display:none}
+.chronicles .quickFilters{display:flex;align-items:flex-start;gap:8px;padding:5px 8px;border:1px solid #986025;border-top-color:#cf913e;border-radius:7px;background:linear-gradient(110deg,#3b230f,#241409 55%);font-size:14px}
+.chronicles .quickToggle{padding:6px 9px;color:var(--gold);font-weight:600;white-space:nowrap;min-height:34px}
+.chronicles .quickToggle b{font-weight:650}
+.chronicles .quickLabel{color:var(--ink);font-weight:400}
+.chronicles .quickLabel::before{content:"›";margin:0 6px;color:var(--gold)}
+.chronicles .quickToggle [aria-hidden]{padding-left:4px}
+.chronicles .quickToggle:hover{color:#fff2c7}
+.chronicles #quickOptions:not([hidden]){display:flex;gap:4px;flex-wrap:wrap;border-left:1px solid var(--line);padding-left:8px}
+.chronicles #quickOptions button{min-height:34px;padding:4px 12px;border:1px solid transparent;border-radius:5px;white-space:nowrap;color:var(--ink);background:#372010}
+.chronicles #quickOptions button:hover{border-color:#a66b2b;color:#ffdc8d}
+.chronicles #quickOptions button[aria-pressed=true]{color:#ffdc8d;background:linear-gradient(#70421c,#482911);border-color:#cf913e;box-shadow:inset 0 -2px var(--gold)}
+.chronicles .quickFilters button:focus-visible{outline:2px solid #ffe4a8;outline-offset:1px}
+@media(max-width:815px){
+ .chronicles .quickFilters{padding:2px 4px;gap:4px;font-size:13px;align-items:center}
+ .chronicles .quickLabel{display:none}
+ .chronicles .quickToggle{padding:3px 4px;white-space:normal}
+ .chronicles .quickToggle[aria-expanded=true]{flex-shrink:0;white-space:nowrap}
+ .chronicles #quickOptions:not([hidden]){position:relative;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#916237 var(--paper);padding:2px 4px}
+ .chronicles #quickOptions button{padding:4px 10px}
+ .chronicles main:has(>.readMode) .filterSlot{display:none}
+}
+.chronicles .positions a{font-size:13px;padding:4px}
+.chronicles .directory .contentArea{min-width:0}
+.chronicles .directory .switch{display:flex;align-items:center;gap:8px;background:#412711;color:var(--gold);padding:9px;border-radius:5px;cursor:pointer}
+.chronicles .switch input{accent-color:var(--gold);width:16px;height:16px;margin:0;flex:none}
+.chronicles .weaponFilters,.chronicles .weaponFilters .requirements{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;font-size:13px;color:var(--muted)}
+.chronicles .weaponFilters .requirements{border-block:1px solid var(--line);padding:9px 0}
+.chronicles .weaponFilters b{color:var(--gold);font-size:14px}
+.chronicles .weaponFilters label{display:grid;grid-template-columns:1fr 66px;gap:6px;align-items:center}
+.chronicles .weaponFilters input{min-width:0;background:#140b06;border:1px solid #866139;border-radius:5px;color:var(--ink);padding:7px}
+.chronicles .weaponFilters .threshold{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.chronicles .weaponFilters .threshold label{grid-template-columns:auto minmax(0,1fr)}
+.chronicles .heroValues{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:7px 16px}
+.chronicles .weaponFilters .heroStats summary{color:var(--gold);cursor:pointer}
+.chronicles .weaponSort{display:grid;grid-template-columns:1fr 1.15fr 1.3fr;flex:none;background:var(--surface);border-bottom:1px solid var(--border)}
+.chronicles .weaponSort button{padding:0 3px;min-height:44px;font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;outline-offset:-3px}
+.chronicles .weaponSort button+button{border-left:1px solid var(--line)}
+.chronicles .weaponSort button:hover,.chronicles .weaponSort [aria-pressed=true]{color:var(--gold);background:#462a12}
+.chronicles .weaponSort [aria-pressed=true]{box-shadow:inset 0 -2px var(--gold)}
+.chronicles .weaponSort span{margin-left:3px;font-size:14px}
+.chronicles .lessonGroups{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr))}
+.chronicles .lessonGroups>div,.chronicles .itemStats>div,.chronicles .otherSources{border:1px solid var(--line);border-radius:6px;background:var(--surface);padding:14px}
+.chronicles .lessonGroups h3{font-size:20px;margin:0 0 9px}
+.chronicles .lesson{padding:7px 4px;border-top:1px solid var(--line)}
+.chronicles .lesson small{display:block;color:var(--gold)}
+.chronicles .lesson.selectedLesson{padding-left:10px;border-left:3px solid var(--gold);background:#462a12;color:#fff0c8}
+.chronicles .itemStats{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,154px),1fr));margin:15px 0}
+.chronicles .itemStats>div{font-size:14px}
+.chronicles .itemStats small{display:block;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+.chronicles .itemStats strong{font:26px var(--serif);color:var(--gold);margin-right:4px}
+.chronicles .otherSources{margin:12px 0;font-size:14px}
+.chronicles .otherSources>div{margin-top:10px}
+.chronicles .otherSources ul{margin:5px 0;padding-left:22px}
+.chronicles .loot{border-left:3px solid var(--border);padding:6px 14px 12px;background:var(--surface)}
+.chronicles .loot details>div{margin-top:10px}
+.chronicles .loot summary{margin-bottom:5px}
+.chronicles .hint,.chronicles .sources{font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.chronicles .sources>div,.chronicles .hint,.chronicles .sources details{margin-top:7px}
+.chronicles .badChoice,.chronicles .otherChoice{padding:10px 0 0}
+.chronicles .badChoice>b{color:#ffae83}
+.chronicles .otherChoice>b{color:#ebc679}
+.chronicles .badChoice .dialogue{border-left:3px solid #cd7043}
+.chronicles .otherChoice .dialogue{border-left:3px solid var(--gold)}
+.chronicles .directory .objective>div+div{margin-top:6px}
+.chronicles .ingredient summary span{font-size:13px;font-weight:400;margin-left:10px;color:var(--muted)}
+.chronicles .ingredient[open] summary{margin-bottom:10px}
+.chronicles .directory .walk section{margin-top:25px}
+.chronicles .directory .walk .objective,.chronicles .walk .sources{line-height:1.55}
+.chronicles .sources .morePeople{margin:4px 0}
+.chronicles .landmark{display:inline-block;margin-right:12px}
+.chronicles .goods{columns:230px 3;column-gap:32px;padding-left:20px}
+.chronicles .goods li{break-inside:avoid;padding:3px 0}
+.chronicles .directory .scrollList button small{display:block;overflow-wrap:anywhere}
+.chronicles #audit{background:var(--paper);margin:0 0 18px;padding:17px 24px;max-height:300px;overflow:auto}
+:where(.chronicles) .workspace,:where(.chronicles) .guideBody{display:grid;align-items:start;gap:20px;grid-template-columns:clamp(280px,23vw,355px) minmax(0,1fr)}
+:where(.chronicles) .workspace{padding-bottom:50px}
+:where(.chronicles) .guideBody{grid-template-columns:minmax(0,1fr) clamp(222px,19vw,286px)}
+:where(.chronicles) .library,:where(.chronicles) .walk,:where(.chronicles) .facts,:where(.chronicles) .empty,:where(.chronicles) .settings{border:2px solid var(--border);background:var(--paper);border-radius:12px;box-shadow:0 4px 28px #0009}
+:where(.chronicles) .library{position:sticky;top:calc(var(--guide-nav,0px) + 14px);max-height:calc(100vh - var(--guide-nav,0px) - 26px);display:flex;flex-direction:column;overflow:hidden}
+@media(min-width:816px) and (max-height:650px){
+ .chronicles .library{position:static;max-height:none}
+ .chronicles .scrollList{max-height:65vh}
+}
+:where(.chronicles) .libControls{padding:14px 18px 16px;background:var(--surface);border:1px solid var(--border);border-radius:10px;display:grid;gap:10px;grid-column:1/-1}
+.chronicles .libTitle{grid-column:1/-1;justify-content:flex-start;flex-wrap:wrap;gap:5px 16px}
+.chronicles .libTitle button{margin-left:auto}
+.chronicles .libTitle small{font-size:13px;color:var(--muted)}
+@media(min-width:816px){
+ .chronicles .libControls{grid-template-columns:minmax(0,2fr) minmax(0,1fr);align-items:end}
+ .chronicles .libControls .filters,.chronicles .libControls .two{display:contents}
+ .chronicles .libControls.questControls{grid-template-columns:1fr 1.2fr .66fr .7fr 1fr}
+ .chronicles .libControls.nauczyciele{grid-template-columns:1.55fr 1.05fr 1.4fr 1fr 1.15fr}
+ .chronicles .libControls.przepisy{grid-template-columns:2fr 1fr 1fr}
+ .chronicles .directory .switch{order:1;align-self:stretch}
+ .chronicles .libControls select,.chronicles .libControls input[type=search]{height:42px}
+ .chronicles .weaponFilters{grid-column:1/-1;grid-template-columns:1.05fr auto 1.2fr 1.15fr 1fr;align-items:center;gap:10px}
+ .chronicles .weaponFilters .requirements{display:contents}
+ .chronicles .weaponFilters .requirements b{display:none}
+ .chronicles .weaponFilters .requirements>span{order:1;grid-column:1/3}
+ .chronicles .weaponFilters .threshold{grid-column:3/5;order:1}
+ .chronicles .weaponFilters .heroStats{order:2;grid-column:1/-1}
+ .chronicles .weaponFilters .heroStats[open]{border-top:1px solid var(--line);padding-top:10px}
+ .chronicles .weaponFilters .requirements span[role=alert]{grid-column:1/-1;color:#ffae83}
+}
+@media(min-width:816px) and (max-width:1120px){
+ .chronicles .libControls.nauczyciele,.chronicles .libControls.questControls,.chronicles .weaponFilters{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .chronicles .libControls.nauczyciele>input,.chronicles .libControls.questControls>label:nth-of-type(2){grid-column:span 2}
+ .chronicles .weaponFilters .requirements>span,.chronicles .weaponFilters .threshold{grid-column:auto}
+}
+:where(.chronicles) .libTitle h2,:where(.chronicles) .panelTop h2{font-size:27px}
+:where(.chronicles) .libTitle button{color:var(--gold);font-size:13px}
+.chronicles input[type=search],.chronicles select{border:1px solid #866139;background:#140b06;padding:9px 10px;min-width:0;border-radius:5px;font-size:14px}
+.chronicles input[type=search]{cursor:text}
+.chronicles input[type=checkbox]{accent-color:var(--gold);width:16px;height:16px;vertical-align:middle}
+:where(.chronicles) .two{display:grid;gap:6px;grid-template-columns:1.1fr 1fr}
+:where(.chronicles) .libControls .two select{font-size:13px;padding:8px 4px}
+:where(.chronicles) .libControls>small{margin-top:5px;letter-spacing:1px;color:var(--muted)}
+:where(.chronicles) .scrollList{overflow:auto;scrollbar-width:thin;padding-bottom:24px}
+:where(.chronicles) .scrollList button{width:100%;display:block;text-align:left;border-bottom:1px solid var(--line);padding:13px 17px;border-left:4px solid transparent}
+:where(.chronicles) .scrollList button:hover{background:var(--surface)}
+:where(.chronicles) .scrollList button[aria-current]{background:#462a12;border-left-color:var(--gold);color:var(--gold)}
+:where(.chronicles) .scrollList button b{font-size:15px;font-weight:600;line-height:1.35;display:block;margin-top:4px;overflow-wrap:anywhere}
+:where(.chronicles) .scrollList button small{color:var(--muted);font-size:12px}
+:where(.chronicles) .scrollList p{padding:10px 16px}
+:where(.chronicles) .walk,:where(.chronicles) .facts,:where(.chronicles) .settings{overflow-wrap:anywhere}
+:where(.chronicles) .walk{padding:clamp(22px,2.4vw,45px);font-size:16px}
+:where(.chronicles) .crumb{color:var(--muted);letter-spacing:1.4px;margin-bottom:15px}
+:where(.chronicles) .crumb span{color:#a67a4c;padding:0 7px}
+:where(.chronicles) .walk h1{font-size:clamp(32px,3.05vw,52px);letter-spacing:-.032em;line-height:1.09}
+
+.chronicles code{background:#100906;border:none;padding:3px 5px;color:var(--ink);white-space:normal;font-size:12px;overflow-wrap:anywhere}
+:where(.chronicles) .required,:where(.chronicles) .alertNote,.chronicles .risk{background:var(--surface);border-left:3px solid var(--gold);padding:14px 18px;margin:16px 0}
+:where(.chronicles) .required>small{margin-bottom:5px;color:var(--gold)}
+:where(.chronicles) .missing,:where(.chronicles) .alertNote,.chronicles .risk{color:#ffc5a4}
+:where(.chronicles) .alertNote,.chronicles .risk{border-color:#cd7043;background:#3e1e11;font-size:14px}
+.chronicles summary{cursor:pointer;color:var(--gold);font-size:14px;font-weight:600}
+:where(.chronicles) .risk summary{color:#ffbd91}
+:where(.chronicles) .walk section{margin-top:27px}
+:where(.chronicles) .walk h2{font-size:26px;display:flex;align-items:center;gap:13px;margin:0 0 15px}
+:where(.chronicles) .walk h2 i{font:18px var(--serif);color:#221104;background:var(--gold);width:32px;height:32px;text-align:center;line-height:32px;border-radius:50%;flex:none}
+:where(.chronicles) .dialogue,:where(.chronicles) .objective{border:1px solid var(--line);border-radius:5px;padding:14px 18px;margin:9px 0;background:var(--surface)}
+:where(.chronicles) .dialogue ul{padding-left:19px;margin:10px 0;font-size:14px}
+:where(.chronicles) .dialogue li+li{margin-top:6px}
+:where(.chronicles) .dialogue small,:where(.chronicles) .footnote{font-size:12px;color:var(--muted);margin-top:7px}
+:where(.chronicles) .dialogue q{quotes:"„" "”";display:block;color:#ffda93;font:italic 17px/1.45 var(--serif);margin-top:4px}
+:where(.chronicles) .dialogue .source{display:block;margin:4px 0 4px 6px;border-left:2px solid var(--border);padding:4px 10px}
+:where(.chronicles) .effects{color:var(--gold);font-weight:600;font-size:14px}
+.chronicles .reportError{margin-top:22px;text-align:center;text-decoration:none}
+.chronicles .reportError:hover{border-color:var(--gold)}
+:where(.chronicles) .footnote{border-top:1px solid var(--line);padding-top:17px;margin-top:20px}
+:where(.chronicles) .footnote details,:where(.chronicles) .objective details{margin-top:10px}
+:where(.chronicles) .places{margin:12px 0;padding:13px 15px;background:var(--surface);font-size:14px}
+:where(.chronicles) .places details{border-top:1px solid var(--line);padding:8px 0}
+:where(.chronicles) .places details>div{margin-top:8px}
+:where(.chronicles) .positions{display:flex;flex-wrap:wrap;gap:6px;max-height:160px;overflow:auto;margin-top:8px}
+:where(.chronicles) #audit{overflow-wrap:anywhere}
+:where(.chronicles) .facts{padding:20px}
+:where(.chronicles) .facts .reward{margin:-20px -20px 22px;padding:22px;border-radius:8px 8px 0 0;border-bottom:1px solid var(--border);background:linear-gradient(110deg,#553015,#331c0d);color:#fff0c8;font-size:14px}
+:where(.chronicles) .reward small{color:var(--gold)}
+:where(.chronicles) .reward strong{display:block;font:39px var(--serif);margin:8px 0}
+:where(.chronicles) .reward em{font-size:22px;font-style:normal;color:var(--gold)}
+:where(.chronicles) .facts h3{margin:20px 0 7px;color:var(--gold);letter-spacing:1.25px}
+:where(.chronicles) .facts p{font-size:15px}
+:where(.chronicles) .technical{font-size:14px;overflow-wrap:anywhere;margin-top:16px}
+:where(.chronicles) .technical>summary{margin-bottom:10px}
+:where(.chronicles) .technical pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:300px;font-size:13px}
+:where(.chronicles) .technical h3{margin:18px 0 10px}
+:where(.chronicles) .technical .delta{border-top:1px solid var(--line);padding:11px 0;font-size:13px}
+:where(.chronicles) .delta summary small{font-weight:400;padding-left:14px}
+:where(.chronicles) .delta>div{margin-top:10px}
+:where(.chronicles) .delta>div small{font-size:11px}
+:where(.chronicles) .diff{margin-top:4px;max-height:160px;overflow:auto}
+.chronicles .secondary,.chronicles .primary{display:inline-block;border:1px solid var(--border);border-radius:5px;color:var(--gold);background:#3d2510;padding:9px 13px;cursor:pointer;font-size:14px}
+:where(.chronicles) .facts button{margin-top:15px;width:100%}
+.chronicles .primary{background:#7a4a1e;color:#fff4dc}
+.chronicles .contentArea>.back{display:none}
+.chronicles .empty{padding:40px;margin:auto;text-align:center}
+:where(.chronicles) .settings{background:#1a0f08;width:min(860px,96vw);height:min(88vh,920px);padding:24px;color:var(--ink)}
+:where(.chronicles) .settings[open]{display:flex;flex-direction:column;gap:12px}
+:where(.chronicles) .settings::backdrop{background:#0e0703d9;backdrop-filter:blur(3px)}
+:where(.chronicles) .settings p{font-size:14px;margin:0}
+:where(.chronicles) .panelTop .icon{font-size:28px;line-height:1}
+.chronicles .panelBottom small{margin-right:auto}
+:where(.chronicles) .presetRow{flex-wrap:wrap;justify-content:flex-start;font-size:14px}
+:where(.chronicles) .presetRow select,:where(.chronicles) .presetRow input[type=search]{flex:1}
+:where(.chronicles) .settings .risk{max-height:115px;overflow:auto;margin:0;flex-shrink:0}
+:where(.chronicles) .modlist{overflow:auto;flex:1;min-height:140px;border-block:1px solid var(--line)}
+:where(.chronicles) .modRow{padding:11px 6px;border-bottom:1px solid var(--line)}
+:where(.chronicles) .modRow label{display:flex;gap:12px;align-items:center;cursor:pointer;flex:1}
+:where(.chronicles) .modRow input{flex-shrink:0}
+:where(.chronicles) .modRow .inspect{font-size:13px;font-weight:600;color:var(--gold);padding:6px}
+:where(.chronicles) .singleMod{background:#3d2510;border:1px solid var(--border);border-radius:6px;padding:12px 15px;font-size:14px}
+:where(.chronicles) .singleMod>button:not(.secondary){float:right;font-size:21px}
+:where(.chronicles) .singleMod span{display:inline-block;margin:5px 13px 5px 0}
+:where(.chronicles) .singleMod .secondary{margin-top:5px}
+:where(.chronicles) .modRow label span{min-width:0}
+:where(.chronicles) .modCounts{font-size:13px;color:var(--muted);text-align:right}
+@media(max-width:1180px){
+:where(.chronicles) .guideBody{grid-template-columns:100%}
+:where(.chronicles) .facts .reward{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:16px 20px}
+:where(.chronicles) .reward strong{font-size:25px;margin:0}
+:where(.chronicles) .mast .wrap{min-height:96px}
+}
+@media(max-width:815px){
+.chronicles .readMode>.libControls{display:none}
+.chronicles .libControls{margin-bottom:10px}
+.chronicles .ribbon{padding:6px 0;gap:4px;font-size:12px}
+.chronicles .setSummary{display:grid;grid-template-columns:1fr auto;gap:3px 5px;padding:4px 8px}
+.chronicles .setSummary span:nth-child(2){display:none}
+.chronicles .setSummary span+span{text-align:right;border:0;padding:0}
+.chronicles .setSummary button:last-child{justify-self:end}
+.chronicles .releaseLine{gap:2px 6px}
+.chronicles .releaseLine a{font-size:12px;padding:2px 6px}
+.chronicles .directory .back{margin-top:6px}
+.chronicles .toggleFilters{display:block;min-height:34px;text-align:left;color:var(--gold)}
+.chronicles .filters:not(.expanded){display:none}
+.chronicles .libControls{padding:12px 15px 8px;gap:6px}
+.chronicles .libControls>small{margin-top:0}
+.chronicles .libControls input,.chronicles .settings input[type=search]{font-size:16px}
+.chronicles .libTitle button{padding:7px 0}
+:where(.chronicles) .workspace{display:block}
+:where(.chronicles) .library{position:static;max-height:none}
+:where(.chronicles) .scrollList{overflow:visible}
+:where(.chronicles) .listMode .contentArea,:where(.chronicles) .readMode .library{display:none}
+ .chronicles .contentArea>.back{display:block;margin-bottom:12px}
+:where(.chronicles) .brand b{font-size:22px}
+:where(.chronicles) .brand img{width:34px}
+:where(.chronicles) .brand span{font-size:12px;letter-spacing:.3px}
+ .chronicles .choose{min-width:0;padding:8px;font-size:13px}
+:where(.chronicles) .choose span{max-width:145px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+:where(.chronicles) .mast .wrap{min-height:88px}
+ .chronicles .mast{background-position:34% bottom;background-image:none}
+:where(.chronicles) .settings{padding:14px;height:95dvh}
+:where(.chronicles) .settings .presetRow select,:where(.chronicles) .settings .presetRow input[type=search]{flex-basis:100%}
+:where(.chronicles) .modRow{flex-wrap:wrap;gap:3px}
+:where(.chronicles) .modRow label{flex-basis:100%}
+:where(.chronicles) .modCounts{text-align:left;padding-left:32px;max-width:70%}
+:where(.chronicles) .singleMod{padding:8px;max-height:168px;overflow:auto;flex-shrink:0}
+:where(.chronicles) .panelBottom small{display:none}
+.chronicles .panelBottom{gap:7px;align-items:stretch}
+.chronicles .panelBottom button{padding:9px 5px;flex:1}
+.chronicles .panelBottom .primary{flex:1.35}
+:where(.chronicles) .dialogue{padding:13px}
+ .chronicles .wrap{width:95%}
+:where(.chronicles) .walk{padding:19px}
+:where(.chronicles) .walk h1{font-size:30px}
+:where(.chronicles) .walk h2{font-size:23px}
+:where(.chronicles) .brand{gap:6px}
+}
+@media(max-width:460px){
+.chronicles .libTitle small{font-size:12px}
+.chronicles .libTitle{gap:3px 8px}
+.chronicles .przepisy .libTitle small{order:1;width:100%}
+.chronicles .directory .itemStats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.chronicles .directory .itemStats>div{padding:10px}
+.chronicles .directory .itemStats strong{display:block}
+:where(.chronicles) .brand b{font-size:clamp(16px,4.7vw,21px);line-height:1.12;display:block}
+:where(.chronicles) .brand img{display:none}
+:where(.chronicles) .choose span{max-width:122px}
+:where(.chronicles) .settings p{font-size:12px}
+ .chronicles .mast .wrap{gap:7px}
+ .chronicles .choose{flex-shrink:0}
+ .chronicles .brand span{font-size:11px}
+}
+@media(max-height:700px){
+ .chronicles .settings[open]{display:block;overflow:auto}
+ .chronicles .settings[open]>*+*{margin-top:12px}
+ .chronicles .settings .modlist{max-height:55dvh}
+ .chronicles .panelBottom{position:sticky;bottom:0;padding:7px 0;background:#1a0f08}
+}
+.chronicles .reputation .switch{display:flex;align-items:center;gap:8px;min-height:42px}
+.chronicles .reputation .switch input{width:17px;height:17px;accent-color:var(--gold)}
+.chronicles .rewardList{grid-column:1/-1;background:var(--paper);border:1px solid var(--border);border-radius:10px;padding:12px 20px}
+.chronicles .rewardRow{display:grid;grid-template-columns:1.3fr 1fr auto;align-items:center;gap:14px;border-top:1px solid var(--line);padding:15px 0;overflow-wrap:anywhere}
+.chronicles .rewardRow small{display:block;color:var(--muted)}
+.chronicles .rewardRow a{font:20px/1.35 var(--serif)}
+.chronicles .rewardRow strong,.chronicles .rewardRow b,.chronicles .lessonPrice b{color:var(--gold)}
+.chronicles .rewardRow .repLoss,.chronicles .dialogue .repLoss{color:#ff9981;font-weight:700}
+.chronicles .factions{display:flex;gap:4px;flex-wrap:wrap}
+.chronicles .factions button{margin:0;padding:5px 9px;border-radius:5px;color:var(--ink);background:#3a2313;border:1px solid var(--line);font-size:13px}
+.chronicles .factions button:hover,.chronicles .factions button[aria-pressed=true]{color:#ffdc8d;border-color:#cf913e;background:#603915}
+.chronicles .factions button[aria-pressed=true]{box-shadow:inset 0 -2px var(--gold)}
+@media(max-width:1300px){
+ .chronicles .factions{order:1;width:100%}
+}
+.chronicles .rewardRow .highlight{border-left:3px solid var(--gold);padding-left:10px}
+.chronicles .lessonPrice{font-size:14px;margin:4px 0}
+.chronicles .useLinks li{padding:4px 0}
+.chronicles .comparePick,.chronicles .compareGrid>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center;overflow-wrap:anywhere;gap:9px}
+.chronicles .comparePick{margin-top:12px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto}
+.chronicles .compareGrid>div{border-bottom:1px solid var(--line);padding:9px 0}
+.chronicles .compareGrid .better{color:#b4e896;font-weight:700}
+.chronicles .compareGrid .better:before{content:'▲ ';font-size:.75em}
+@media(min-width:816px){
+ .chronicles .libControls.reputation{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:1200px){
+ .chronicles .libControls.reputation{grid-template-columns:minmax(0,1.65fr) repeat(4,minmax(0,1fr)) auto}
+}
+@media(max-width:815px){
+ .chronicles .libControls.reputation{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .chronicles .reputation>input,.chronicles .reputation>.switch{grid-column:1/-1}
+ .chronicles .reputation select{min-width:0;width:100%;padding-inline:4px;font-size:13px}
+ .chronicles .factions{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:3px}
+ .chronicles .factions button{flex:none}
+}
+@media(max-width:370px){
+ .chronicles .libControls.reputation{padding-inline:9px;column-gap:5px}
+ .chronicles .reputation select{font-size:12px;padding-inline:2px}
+}
+@media(max-width:815px){
+ .chronicles .rewardList{padding:10px 14px}
+ .chronicles .rewardRow{grid-template-columns:1fr auto;gap:6px}
+ .chronicles .rewardRow>div:first-child{grid-column:1/-1}
+ .chronicles .comparePick{grid-template-columns:minmax(0,1fr)}
+ .chronicles .compareGrid{font-size:13px}
+}
+@media(max-width:500px) and (max-height:620px){
+ .chronicles .mast .wrap{min-height:72px;padding-block:3px}
+ .chronicles .libControls{padding-block:7px;gap:4px;margin-bottom:5px}
+ .chronicles .libControls>label{gap:2px}
+ .chronicles .questControls>label{grid-template-columns:94px minmax(0,1fr);align-items:center;font-size:12px}
+ .chronicles .questControls input[type=search]{padding-inline:7px;text-overflow:ellipsis}
+ .chronicles .scrollList button{padding-block:8px}
+ .chronicles .libControls input[type=search]{height:40px}
+ .chronicles .libTitle h2{font-size:23px}
+}
+@media(max-width:349px){
+ .chronicles .choose{padding:6px;max-width:112px}
+ .chronicles .choose span{max-width:100%;font-size:11px}
+}
+.chronicles .moreTabs{display:none}
+.chronicles .atlasLinks{columns:2 235px;padding-left:18px}
+.chronicles .atlasLinks li{break-inside:avoid;padding:4px 0}
+.chronicles .atlasLinks small,.chronicles .teacherCards small{color:var(--muted)}
+.chronicles .teacherCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+.chronicles .teacherCards .objective{margin:0}
+.chronicles .teacherCards small{display:block}
+.chronicles .atlasActions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.chronicles .atlasActions a{background:#462a12;border:1px solid var(--border);padding:9px 14px;border-radius:6px}
+.chronicles .limitPN{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.chronicles .limitPN input{width:75px;border:1px solid var(--border);color:var(--ink);background:var(--paper);border-radius:5px;padding:8px}
+@media(min-width:816px){
+ .chronicles .armorFilters{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .chronicles .libControls.postacie{grid-template-columns:2fr 1fr 1fr}
+ .chronicles .libControls.bonusy,.chronicles .libControls.zaklecia,.chronicles .libControls.umiejetnosci{grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto auto}
+}
+@media(max-width:1259px){
+ .chronicles .guideNav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr)) .8fr}
+ .chronicles .guideNav a{padding:6px 1px}
+ .chronicles .guideNav a[href="#mapa"]{grid-area:1/7/3/8;flex-direction:column;gap:1px}
+ .chronicles .setSummary{font-size:13px;gap:10px}
+ .chronicles .setSummary span+span{padding-left:10px}
+}
+@media(max-width:815px){
+ .chronicles .guideNav{grid-template-columns:repeat(3,minmax(0,1fr)) .7fr;gap:3px}
+ .chronicles .guideNav a{padding:6px 0;font-size:clamp(12px,3.65vw,14px)}
+ .chronicles .guideNav a[href="#mapa"]{grid-area:1/4/3/5}
+ .chronicles .guideNav.expanded a[href="#mapa"]{grid-row:1/5}
+ .chronicles .guideNav:not(.expanded) .atlasTab{display:none}
+ .chronicles .ribbon .moreTabs{display:block;margin-left:0}
+ .chronicles .setSummary{font-size:12px;gap:3px 4px}
+ .chronicles .setSummary span+span{padding:0}
+}
+.chronicles .worldMap{display:grid;grid-template-columns:clamp(275px,24vw,355px) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;column-gap:14px;--map-height:clamp(560px,calc(100svh - 285px),870px)}
+.chronicles .mapFilter,.chronicles .mapList,.chronicles .mapViewer{border:1px solid var(--border);background:var(--paper);min-width:0}
+.chronicles .mapFilter{background:var(--surface);display:grid;gap:10px;padding:17px;border-radius:10px 10px 0 0}
+.chronicles .mapFilter input,.chronicles .mapFilter select{width:100%}
+.chronicles .mapFilter h2{font-size:26px}
+.chronicles .mapList{overflow:auto;border-top:0;border-radius:0 0 10px 10px;scrollbar-color:#916237 var(--paper);height:0;min-height:100%}
+.chronicles .mapList button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);border-left:3px solid transparent;overflow-wrap:anywhere}
+.chronicles .mapList button:hover,.chronicles .mapList [aria-pressed=true]{border-left-color:var(--gold);background:#462a12;color:#ffdc8d}
+.chronicles .mapList small{text-align:right}
+.chronicles .mapList p{padding:0 14px}
+.chronicles .mapViewer{grid-area:1/2/3/3;height:var(--map-height);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.chronicles .mapFrame{position:relative;flex:1;min-height:0;isolation:isolate;background:#4c868d}
+.chronicles .mapScene{position:absolute;inset:0;overflow:hidden;cursor:grab;user-select:none;touch-action:none;filter:sepia(.26) saturate(.9)}
+.chronicles .mapScene:active{cursor:grabbing}
+.chronicles .mapScene:focus-visible{outline-offset:-4px}
+.chronicles .mapScene:before{content:'';position:absolute;inset:0;background:#4c868d}
+.chronicles .mapFrame:after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 62px #1c120995,inset 0 0 5px #221404b0;pointer-events:none}
+.chronicles .mapTerrain,.chronicles .mapRoads{position:absolute;max-width:none;pointer-events:none}
+.chronicles .mapOverlay{position:absolute;z-index:2;right:9px;bottom:9px;display:flex;align-items:center;gap:6px;border:1px solid #c79856;background:#23150ce8;color:var(--ink);border-radius:5px;font-size:12px;padding:6px 9px;cursor:pointer}
+.chronicles .mapOverlay input{accent-color:var(--gold);margin:0}
+.chronicles .mapScene [role=alert]{position:absolute;background:var(--paper);padding:10px;left:20%;top:35%}
+.chronicles .mapTools{position:absolute;right:12px;top:12px;display:grid;gap:4px;z-index:2}
+.chronicles .mapTools button,.chronicles .mapPin{color:#ffdc8d;background:#29170afa;border:1px solid #fbd383;box-shadow:0 2px 6px #1007038c}
+.chronicles .mapTools button{width:39px;height:39px;font-size:23px;border-radius:6px;line-height:1}
+.chronicles .mapTools button:disabled{opacity:.55;cursor:default}
+.chronicles .mapTools button:hover,.chronicles .mapPin:hover,.chronicles .mapPin[aria-pressed=true]{background:#80320d;border-color:#fff1b0;color:white}
+.chronicles .mapPin{position:absolute;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;font:bold 12px/1 'Segoe UI',sans-serif;display:grid;place-items:center}
+.chronicles .mapPin svg{width:18px;height:18px;pointer-events:none}
+.chronicles .mapPin.spot{color:#ffe8b5;background:#873308}
+.chronicles .mapPin.cluster{background:#282011;color:#ffedc5;width:29px;height:29px}
+.chronicles .mapPin[aria-pressed=true]{box-shadow:0 0 0 4px #ffc545aa,0 0 0 6px #3a170884;z-index:1}
+.chronicles .mapPin span{position:absolute;font:bold 13px/21px 'Segoe UI',sans-serif;color:#fff4cd;text-shadow:0 1px 3px #100703;background:#211407df;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.chronicles .mapPin:hover span{background:#80320d}
+.chronicles .mapCompass,.chronicles .mapScale{position:absolute;left:16px;pointer-events:none;text-align:center;color:#291707;z-index:1}
+.chronicles .mapCompass{top:12px;font:bold 16px var(--serif);filter:drop-shadow(0 1px 1px #ffefba)}
+.chronicles .mapCompass svg{display:block;width:60px}
+.chronicles .mapScale{bottom:16px;color:#ffefba;padding:3px 0;background:#1f110bd9;border:solid #ffefba;border-width:0 1px 2px;font:bold 12px/1.2 'Segoe UI',sans-serif;white-space:nowrap}
+.chronicles .mapCaption{display:flex;gap:8px 18px;align-items:center;flex-wrap:wrap;padding:12px 16px;border-top:1px solid var(--border);font-size:14px}
+.chronicles .mapCaption div{margin-right:auto;overflow-wrap:anywhere}
+.chronicles .mapCaption select{max-width:min(100%,260px)}
+.chronicles .mapCaption a{font-weight:bold}
+.chronicles .mapNote{grid-column:1/-1;margin:10px 0}
+@media(max-width:815px){
+ .chronicles .worldMap{display:flex;flex-direction:column}
+ .chronicles .mapFilter{gap:6px;padding:10px;border-radius:8px 8px 0 0}
+ .chronicles .mapFilter input,.chronicles .mapFilter select{font-size:16px;padding:7px}
+ .chronicles .mapViewer{height:auto;border-radius:0}
+ .chronicles .mapFrame{flex:none;height:clamp(310px,87vw,62svh)}
+ .chronicles .mapCaption{padding:8px 10px}
+ .chronicles .mapList{order:2;height:auto;min-height:0;max-height:42svh}
+ .chronicles .mapNote{order:3}
+ .chronicles .mapTools{right:6px;top:6px}
+ .chronicles .mapCompass{left:6px;top:6px}
+ .chronicles .mapCompass svg{width:38px}
+ .chronicles .mapPin span{font-size:11px}
+}

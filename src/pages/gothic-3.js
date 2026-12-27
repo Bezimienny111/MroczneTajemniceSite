@@ -1,15 +1,17 @@
-import Layout from "@theme/Layout";
-import styles from "./pluginy-union.module.css";
+import Head from "@docusaurus/Head";
+import { Redirect } from "@docusaurus/router";
+
+const destination = "/gothic3/solucja";
 
 export default function Gothic3() {
   return (
-    <Layout title="Gothic 3" description="Solucja do Gothic 3 jest w przygotowaniu.">
-      <main className={styles.mainContent}>
-        <div className={styles.headerBox}>
-          <h1 className={styles.pageTitle}>Gothic 3</h1>
-          <p className={styles.pageSubtitle}>Solucja jest w przygotowaniu.</p>
-        </div>
-      </main>
-    </Layout>
+    <>
+      <Head>
+        <meta name="robots" content="noindex" />
+        <meta httpEquiv="refresh" content={`0;url=${destination}`} />
+      </Head>
+      <Redirect to={destination} />
+      <a href={destination}>Gothic 3 — solucja</a>
+    </>
   );
 }

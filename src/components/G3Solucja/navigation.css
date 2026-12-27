@@ -1,0 +1,7 @@
+@media (min-width: 997px) {
+  .g3-guide .navbar {
+    --mt-navbar-font-size: clamp(.65rem, 1vw, 1rem);
+    --ifm-navbar-item-padding-horizontal: clamp(.1rem, 1.7vw - 1rem, .75rem);
+  }
+  .g3-guide .navbar__brand { flex-shrink: 0; }
+}

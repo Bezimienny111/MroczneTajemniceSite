@@ -56,7 +56,7 @@ const config = {
       ({
         docs: false,
         sitemap: {
-          ignorePatterns: ["/o-mt/straznicy-starej-kopalni"],
+          ignorePatterns: ["/o-mt/straznicy-starej-kopalni", "/gothic-3"],
         },
         blog: {
           blogTitle: "Blog MT",
@@ -228,7 +228,7 @@ const config = {
             position: "left",
           },
           {
-            to: "/gothic-3",
+            to: "/gothic3/solucja",
             label: "Gothic 3",
             position: "left",
           },
