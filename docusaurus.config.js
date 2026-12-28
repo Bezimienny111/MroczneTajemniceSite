@@ -224,13 +224,32 @@ const config = {
           },
           {
             to: "/pozostale-projekty",
-            label: "Pozostałe Projekty",
+            html: '<span class="nav-prefix">Pozostałe </span>Projekty',
             position: "left",
           },
           {
             to: "/gothic3/solucja",
             label: "Gothic 3",
             position: "left",
+          },
+          {
+            type: "dropdown",
+            label: "Kompendia",
+            position: "left",
+            items: [
+              {
+                to: "/disciples",
+                label: "Disciples II",
+              },
+              {
+                to: "/gorky17",
+                label: "Gorky 17",
+              },
+              {
+                to: "/alien-nations",
+                label: "Alien Nations 2",
+              },
+            ],
           },
           {
             type: "dropdown",

@@ -1,0 +1,51 @@
+.root aside img,.root article button img {width:100%;height:100%;object-fit:contain;min-width:0;min-height:0}
+.root article > div:first-of-type > span img {width:100%;height:100%;object-fit:contain}
+.root .mapHead {padding:16px 26px;gap:12px;flex-wrap:wrap}
+.root .mapHead h1 {margin-bottom:0;font-size:32px}
+.root .mapHead button {margin-left:auto}
+.root .back {color:var(--gold);padding:10px 0}
+.root .source {color:var(--muted);padding-bottom:12px;overflow-wrap:anywhere}
+.root summary {cursor:pointer}
+.root dialog button {margin-top:16px}
+.root .related summary {font:22px var(--serif);color:var(--gold);margin-bottom:10px}
+.root .tools,.points,.zoom {display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.root .tools {margin-bottom:12px}
+.root .tools button,.root .points button {padding:6px 10px}
+.root .zoom {margin-left:auto}
+.root button:disabled {opacity:.5;cursor:default}
+.root .points {margin-top:12px}
+.root .points button {font-size:13px}
+.root .frame {position:relative;border:1px solid var(--border);border-radius:8px;overflow:hidden;background:#0a0704}
+.viewport {overflow:auto;max-height:62vh;scrollbar-color:#916237 #140b06}
+.board {position:relative;margin:auto}
+.board > img {display:block;width:100%;height:100%}
+.cells {display:grid;height:100%}
+.cells span {background:#62452b;border:1px solid #392819}
+.cells span[data-blocked=true] {background:#191511;border-color:#281f16}
+.root .board .pin {position:absolute;width:27px;height:27px;transform:translate(-50%,-50%);border-radius:50%;background:#562212;color:#ffdf91;border:2px solid #ffbc50;box-shadow:0 2px 6px #000;display:grid;place-items:center;overflow:hidden;line-height:1;font-size:17px}
+.root .board .pin[data-kind="Starcie"] {background:#7c2118;color:white;border-color:#ff8c65}
+.root .board .pin[data-kind="Przejście"] {background:#104932;color:#edfff3;border-color:#7ef4ae;font-size:19px}
+.root .popup .preview {display:block;width:100%;height:100px;object-fit:cover;border:1px solid var(--border);border-radius:5px;margin:10px 0}
+.root .popup button:last-child {color:#ffe7b0;border-color:#ad7638;background:var(--selected)}
+.root .board .pin[data-kind="Przedmiot"] {background:#144053;color:white;border-color:#94d9fa}
+.root .board .pin:is([data-kind="Postać"],[data-kind="Oddział"]) {width:22px;height:22px;border-width:1px}
+.root .board .pin[data-kind="Oddział"] {background:#123d3c;border-color:#85f3df}
+.root .popup button[aria-pressed=true] {border-color:var(--gold)}
+.root .board .pin img {object-fit:cover}
+.root .board .pin:hover,.root .board .pin[aria-pressed=true] {z-index:1;outline:2px solid #ffe6aa;transform:translate(-50%,-50%) scale(1.25)}
+.root .popup {position:absolute;top:10px;right:10px;z-index:2;width:min(295px,90%);background:linear-gradient(115deg,#49280e,#190d06);border:1px solid #d39236;border-radius:8px;padding:13px;box-shadow:0 6px 24px #000b;max-height:calc(100% - 20px);overflow:auto}
+.root .popup h2 {font-size:22px;margin:6px 0}
+.root .popup button:not(.close) {display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:1px solid var(--border);background:#341e0e;border-radius:5px;margin-top:5px;padding:5px}
+.root .popup button img {width:28px;height:28px}
+.root .close {float:right;font-size:24px;color:var(--gold);line-height:1}
+.root .dialogue {max-height:48vh;overflow:auto;scrollbar-color:#916237 #140b06}
+.root .dialogue p {padding:10px 14px;border-bottom:1px solid var(--line);background:#251409}
+.root .dialogue p:nth-child(even) {background:#1b1008}
+.root .dialogue b {display:block;color:var(--gold)}
+.root .select {width:100%;font:inherit;border:1px solid var(--border);background:#231309;color:var(--ink);border-radius:5px;padding:8px}
+@media(max-width:815px) {
+  .root .mapHead {align-items:stretch}
+  .root .mapHead button {margin:0}
+  .root .popup {position:static;width:auto;max-height:230px}
+  .root .board .pin {width:22px;height:22px;font-size:14px}
+}
