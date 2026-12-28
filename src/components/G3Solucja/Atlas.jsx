@@ -134,6 +134,18 @@ function Ability({r,g}){
    <a href={href('nauczyciele',t.id)}>{t.name}{t.place&&' · '+t.place}</a>
    <Price prices={g.prices.get(t.id+'/'+lower(r.id))} alt={g.alt}/>
   </div>)}</div></section>:!r.scroll&&<p className="hint">Nie zidentyfikowano nauczyciela w tym zestawie.</p>}
+  {r.id==='perk_acrobatic'&&<section>
+   <h2>Alternatywny sposób zdobycia Akrobatyki</h2>
+   <p>Możesz zdobyć Akrobatykę bez nauczyciela, skacząc z dużej wysokości do wody.</p>
+   <h3>Dokładne warunki</h3>
+   <ul>
+    <li>Postać musi spadać przez <strong>ponad 7,45 sekundy</strong>.</li>
+    <li>Ze spadania musi przejść bezpośrednio do pływania.</li>
+    <li>Akrobatyka nie może być już aktywna. Dla pewności zdejmij Pierścień kota.</li>
+    <li>Nie ma wymagań dotyczących poziomu postaci, zdolności łowieckich, złota ani punktów nauki.</li>
+    <li>Możesz skoczyć w dowolnym miejscu.</li>
+   </ul>
+  </section>}
   <List title="Powiązane przedmioty" rows={r.items} tab="przedmioty"/>
   <List title="Inne warianty" rows={r.variants.map(v=>({...v,variant:v.scroll?'Zwój':'Zaklęcie'}))} tab="zaklecia"/>
  </>
