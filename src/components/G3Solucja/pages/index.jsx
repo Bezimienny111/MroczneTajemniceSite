@@ -21,17 +21,19 @@ function hashId(){
 function Config({data,current,close,apply}){
  const ref=useRef(null)
  const [ids,set]=useState(current.ids)
+ const [preset,setPreset]=useState(current.preset)
  const [alt,setAlt]=useState(current.alt)
  const [find,search]=useState('')
  const [error,warn]=useState('')
  const [only,onlySet]=useState(false)
  const [detail,inspect]=useState('')
  const stats=data.audit.mods.find(r=>r.id===detail&&r.alt===alt)
- const {order,issues}=useMemo(()=>selection(data,ids),[data,ids])
+ const {order,issues}=useMemo(()=>selection(data,ids,false),[data,ids])
  useEffect(()=>{ref.current.showModal()},[])
  const active=order.map(m=>m.id)
  function clearSelection(){
   set([])
+  setPreset('')
   search('')
   onlySet(false)
   inspect('')
@@ -39,7 +41,13 @@ function Config({data,current,close,apply}){
   ref.current.querySelector('.modlist').scrollTop=0
  }
  function change(mod){
-  if(!active.includes(mod.id)){set([...active,mod.id]);warn('');return}
+  if(!active.includes(mod.id)){
+   const added=selection(data,[mod.id])
+   const next=selection(data,[...active,...added.order.map(m=>m.id)],false)
+   const problems=[...added.issues,...next.issues.filter(issue=>!issues.includes(issue))]
+   if(problems.length){warn([...new Set(problems)].join(' · '));return}
+   set(next.order.map(m=>m.id));warn('');return
+  }
   const children=order.filter(x=>x.deps.map(lower).includes(lower(mod.id)))
   if(children.length){warn('Tego moda wymagają też inne wybrane mody · '+children.map(c=>c.title).join(', '));return}
   set(active.filter(id=>id!==mod.id));warn('')
@@ -49,11 +57,11 @@ function Config({data,current,close,apply}){
   if(!file)return
   try{
    if(file.size>500000)throw Error()
-   const {modIds}=JSON.parse((await file.text()).replace(/^\uFEFF/,''))
+   const {modIds,name,inheritsFrom}=JSON.parse((await file.text()).replace(/^\uFEFF/,''))
    if(!Array.isArray(modIds)||modIds.some(id=>typeof id!=='string'))throw Error()
-   const result=selection(data,modIds)
-   if(result.issues.some(v=>v.startsWith('Nieznany mod'))){warn(result.issues.join(' · '));return}
-   set(result.order.map(m=>m.id));warn('')
+   const source=[name,inheritsFrom].find(key=>typeof key==='string'&&Object.hasOwn(data.presets,key))
+   setPreset(source||'')
+   set(modIds);warn('')
   }catch{warn('Wybierz preset.json zawierający listę modIds.')}
   finally{e.target.value=''}
  }
@@ -62,6 +70,7 @@ function Config({data,current,close,apply}){
   <div className="presetRow">
    <select aria-label="Wybierz zestaw" value="" onChange={e=>{
     if(e.target.value==='empty')return clearSelection()
+    setPreset(e.target.value)
     set(data.presets[e.target.value])
     warn('')
    }}>
@@ -71,19 +80,20 @@ function Config({data,current,close,apply}){
    <label className="secondary">Importuj preset.json<input hidden type="file" accept=".json" onChange={loadFile}/></label>
    <label><input type="checkbox" checked={alt} onChange={e=>setAlt(e.target.checked)}/> Balans alternatywny</label>
   </div>
-  <p>Wybierz zestaw lub zaznacz mody, z którymi grasz. Poradnik automatycznie uwzględni wymagane dodatki.</p>
+  <p>Przy ręcznym wyborze dodajemy wymagane mody. Po imporcie sprawdź uwagi do zestawu.
+   {preset&&<> Pliki zestawu · {presetLabel(preset)}</>}</p>
   <div className="presetRow"><input type="search" aria-label="Wyszukaj mod lub ID" value={find} onChange={e=>search(e.target.value)} placeholder="Wyszukaj mod lub ID…"/>
    <label><input type="checkbox" checked={only} onChange={e=>onlySet(e.target.checked)}/> Tylko aktywne · {active.length}</label></div>
   {error&&<div role="alert" className="alertNote">{error}</div>}
   {issues.length>0&&<details className="risk"><summary>Uwagi do zestawu · {issues.length}</summary>{issues.map(x=><p key={x}>{x}</p>)}</details>}
   {stats&&<div className="singleMod">
    <b>{stats.id}</b> <button aria-label="Zamknij analizę" onClick={()=>inspect('')}>×</button>
-   <small>Względem gry z wymaganymi zależnościami · {stats.order.slice(0,-1).join(', ')||'brak zależności'}</small>
+   <small>Względem gry z wymaganymi zależnościami · {stats.order.filter(id=>id!==detail).join(', ')||'brak zależności'}</small>
    <div>{Object.entries({added:'Nowe',modified:'Zmienione',removed:'Usunięte ID',dialogue:'Dialogi',asset:'Obiekty',text:'Teksty',reference:'Odwołania bez zadania'}).map(([key,title])=>
     <span key={key}>{title} <b>{stats.changes.filter(x=>x.state===key).length}</b></span>)}</div>
    {stats.changes.filter(c=>c.state==='removed').map(c=><small key={c.id}>Brak ID · {c.id}</small>)}
    {stats.changes.some(c=>!['reference','removed'].includes(c.state))?
-    <button className="secondary" onClick={()=>apply({ids:stats.order,alt},detail)}>Pokaż zadania tylko z tym modem i zależnościami →</button>:
+    <button className="secondary" onClick={()=>apply({ids:stats.order,alt,preset:''},detail)}>Pokaż zadania tylko z tym modem i zależnościami →</button>:
     <small>Brak aktywnych zadań ze zmianą w badanych skryptach. Mod może wpływać na rozgrywkę przez inne pliki.</small>}
   </div>}
   <div className="modlist">{data.mods.filter(m=>(!only||active.includes(m.id))&&norm([m.id,m.title,m.folder,m.category].join(' ')).includes(norm(find))).map(m=>{
@@ -97,13 +107,13 @@ function Config({data,current,close,apply}){
   })}</div>
   <div className="panelBottom"><small>Wybór modów obowiązuje do odświeżenia strony.</small>
    <button type="button" className="secondary" onClick={clearSelection}>Wyczyść wybór</button>
-   <button className="primary" onClick={()=>apply({ids:active,alt})}>Zastosuj · {active.length} modów</button></div>
+   <button className="primary" onClick={()=>apply({ids:active,alt,preset:active.length?preset:''})}>Zastosuj · {active.length} modów</button></div>
  </dialog>
 }
 
 function Library({data,assets,onQuestView}){
  const release=releaseName(data.version)
- const [cfg,save]=useState({ids:data.presets.UltimateModPack||[],alt:false})
+ const [cfg,save]=useState({ids:data.presets.UltimateModPack||[],alt:false,preset:data.presets.UltimateModPack?'UltimateModPack':''})
  const [modal,open]=useState(false)
  const [expanded,expand]=useState(false)
  const [filterHost,setFilterHost]=useState(null)
@@ -118,12 +128,12 @@ function Library({data,assets,onQuestView}){
  const [filtersOpen,toggleFilters]=useState(false)
  const results=useRef(null)
  const showMods=React.useCallback(()=>open(true),[])
- const g=useMemo(()=>({...handbook(guide(data,cfg.ids,cfg.alt)),library:data.audit.library}),[data,cfg.ids,cfg.alt])
+ const g=useMemo(()=>({...handbook(guide(data,cfg.ids,cfg.alt,cfg.preset)),library:data.audit.library}),[data,cfg])
  const [section,selected]=id.split('/')
  const tab=Object.hasOwn(sections,section)?section:''
  const prices=useMemo(()=>['nauczyciele','umiejetnosci','zaklecia'].includes(tab)?lessonPrices(data,g,cfg.alt):null,[tab,g,data,cfg.alt])
  const directory=useMemo(()=>prices?{...g,prices,alt:cfg.alt}:g,[g,prices,cfg.alt])
- const preset=Object.keys(data.presets).find(k=>JSON.stringify(data.presets[k])===JSON.stringify(cfg.ids))
+ const preset=cfg.preset&&JSON.stringify(data.presets[cfg.preset])===JSON.stringify(cfg.ids)?cfg.preset:''
  const name=preset?presetLabel(preset):cfg.ids.length?'Własny zestaw':'Czysta gra'
  const changed=useMemo(()=>g.all.filter(q=>q.scripts.size).length,[g])
  const matches=questMatcher(titleQuery,detailQuery)

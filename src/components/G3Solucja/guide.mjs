@@ -49,25 +49,30 @@ export function area(q){
  return {region,place:names[key]||key||region}
 }
 
-export function selection(data,ids){
+export function selection(data,ids,complete=true){
  const byId=new Map(data.mods.map(m=>[lower(m.id),m]))
- const order=[],issues=new Set(),pending=new Set()
+ const selected=new Set(),issues=new Set(),pending=new Set()
  const wanted=new Set(ids.map(lower))
  function add(key){
   const mod=byId.get(lower(key))
   if(!mod){issues.add('Nieznany mod · '+key);return}
-  if(order.includes(mod))return
+  if(selected.has(mod))return
   if(pending.has(mod)){issues.add('Cykl zależności · '+mod.title);return}
   pending.add(mod)
-  for(const dep of mod.deps)if(!wanted.has(lower(dep)))add(dep)
+  for(const dep of mod.deps){
+   if(complete||wanted.has(lower(dep)))add(dep)
+   else issues.add(mod.title+' wymaga dodatku · '+dep)
+  }
   pending.delete(mod)
-  order.push(mod)
+  selected.add(mod)
  }
  ids.forEach(add)
+ // The installer filters the directory listing, regardless of click or preset order.
+ const order=data.mods.filter(m=>selected.has(m))
  for(const mod of order){
   for(const id of mod.conflicts){
    const other=byId.get(lower(id))
-   if(other&&order.includes(other))issues.add('Konflikt · '+[mod.title,other.title].sort().join(' × '))
+   if(selected.has(other))issues.add('Konflikt · '+[mod.title,other.title].sort().join(' × '))
   }
  }
  return {order,issues:[...issues]}
@@ -102,15 +107,17 @@ export function phase(id,i){
 export function layersFor(data,order,alternative){
  const layers=[[data.base,null]]
  if(alternative)layers.push([data.alt,null])
- for(const mod of order){
-  layers.push([mod.normal,mod])
-  if(alternative)layers.push([mod.alt,mod])
- }
+ for(const mod of order)layers.push([mod.normal,mod])
+ if(alternative)for(const mod of order)layers.push([mod.alt,mod])
  return layers
 }
 
-export function guide(data,ids,alternative=false){
- const {order,issues}=selection(data,ids)
+export function guide(data,ids,alternative=false,preset){
+ const {order,issues}=selection(data,ids,preset===undefined)
+ // Sefaris appends the chosen preset archives, then its direct parent's archives.
+ if(order.length&&preset)for(const name of [preset,data.parents?.[preset]]){
+  if(name&&Object.hasOwn(data.presetFiles||{},name))order.push(data.presetFiles[name])
+ }
  const files={q:new Map(),i:new Map()},txt=new Map(),lines=new Map()
  const history=[],lineChanges=new Map(),topicChanges=new Map(),oldTitles=new Map()
  function layer(block,mod){
